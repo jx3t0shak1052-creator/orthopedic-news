@@ -2074,19 +2074,22 @@ function closeSociety(){
 /* ──── カレンダーアプリに購読登録（自動更新） ──── */
 const SOC_FEEDS=[{file:"societies.ics",name:"整形外科 学会カレンダー",label:"学会の会期"},{file:"society-deadlines.ics",name:"整形外科 学会の締切",label:"演題・参加登録の締切（7日前・前日に通知）"}];
 function socFeedUrl(f){ return new URL(f, location.href).href.replace(/^http:/,"https:"); }
+/* Google・Outlook は文字コード指定のない .ics を文字化けさせるため、UTF-8 と明示される raw 配信の URL を使う */
+const SOC_RAW="https://raw.githubusercontent.com/jx3t0shak1052-creator/orthopedic-news/main/";
+function socFeedRaw(f){ return SOC_RAW+f; }
 function socSubscribeHTML(){
   return `<div class="subcal"><h4><i class="ti ti-calendar-plus"></i>カレンダーアプリに登録（自動で更新）</h4>
     <p>購読すると、学会情報を更新したときにカレンダー側にも自動で反映されます（反映まで数時間〜1日）。参加・不参加の設定は反映されず、全学会が入ります。</p>
     <p><b>Googleカレンダーの注意：</b>スマホのGoogleカレンダーアプリからは購読を追加できません。パソコンのブラウザで「Googleカレンダー」ボタンを押すか、calendar.google.com の「他のカレンダー ＋」→「URLで追加」に、コピーしたURLを貼り付けてください。Androidは追加後にアプリの設定でそのカレンダーの「同期」をオンにします。初回の反映まで数時間かかることがあります。</p>
     ${SOC_FEEDS.map((f,i)=>{const u=socFeedUrl(f.file),w=u.replace(/^https:/,"webcal:");return `<div class="feed"><b>${f.label}</b><div class="btns">
       <a href="${w}"><i class="ti ti-brand-apple"></i>iPhone・Mac</a>
-      <a href="https://calendar.google.com/calendar/render?cid=${w}" target="_blank" rel="noopener"><i class="ti ti-brand-google"></i>Googleカレンダー</a>
-      <a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(u)}&name=${encodeURIComponent(f.name)}" target="_blank" rel="noopener"><i class="ti ti-brand-windows"></i>Outlook</a>
+      <a href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent(socFeedRaw(f.file))}" target="_blank" rel="noopener"><i class="ti ti-brand-google"></i>Googleカレンダー</a>
+      <a href="https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(socFeedRaw(f.file))}&name=${encodeURIComponent(f.name)}" target="_blank" rel="noopener"><i class="ti ti-brand-windows"></i>Outlook</a>
       <button type="button" onclick="socCopyFeed(${i})"><i class="ti ti-copy"></i>URLをコピー</button></div></div>`}).join("")}
   </div>`;
 }
 function socCopyFeed(i){
-  const u=socFeedUrl(SOC_FEEDS[i].file);
+  const u=socFeedRaw(SOC_FEEDS[i].file);
   const done=()=>alert("URLをコピーしました。カレンダーアプリの「照会カレンダーを追加」「URLで追加」に貼り付けてください。\n"+u);
   if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done,()=>prompt("このURLをコピーしてください",u));
   else prompt("このURLをコピーしてください",u);
