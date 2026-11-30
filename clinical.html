@@ -76,6 +76,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .seg.scale button{min-width:0;padding:6px 0;text-align:center}.seg.scale button b{margin:0;font-size:15px}
 .seg.scale .scale-cap{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 .jt{overflow-x:auto;margin:6px 0 10px}.jt table{border-collapse:collapse;width:100%;font-size:14px}.jt th,.jt td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:center}.jt td:first-child{text-align:left;white-space:nowrap}.jt input{width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.favrow{display:flex;justify-content:flex-end;margin-top:8px}
+.favbtn{min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:14px 'Noto Sans JP',sans-serif;cursor:pointer}
+.favbtn[aria-pressed=true]{background:#FFF4CC;border-color:#E0B100;color:#7A5A00}
+.favchips{display:flex;flex-wrap:wrap;gap:6px}
+.favchips button{min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:13px 'Noto Sans JP',sans-serif;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favchips button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
 </style>
 </head>
 <body>
@@ -134,7 +140,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 <option value="locomo">【運動器全般】ロコモ度判定（ロコモ25・立ち上がり・2ステップ）</option>
 </optgroup>
 
-</select></div>
+</select><div class="favrow"><button type="button" id="favBtn" class="favbtn" aria-pressed="false">☆ お気に入りに追加</button></div><div id="favBox" hidden><p class="sub" style="margin:10px 0 2px">★ お気に入り（タップで切り替え）</p><div id="favChips" class="favchips"></div></div></div>
 <div class="card" id="scoreBox"></div>
 <div id="scoreBar" role="status" aria-live="polite"></div>
 </section>
@@ -1530,7 +1536,21 @@ new MutationObserver(updateBar).observe($('scoreBox'),{childList:true,subtree:tr
 new MutationObserver(()=>segify($('scoreBox'))).observe($('scoreBox'),{childList:true,subtree:true});segify($('scoreBox'));
 
 const recalc=e=>{if(e&&e.target&&!e.target.isConnected)return;try{S[$('sc').value].c()}catch(err){}};$('scoreBox').addEventListener('input',recalc);$('scoreBox').addEventListener('change',recalc);
-showScore();
+/* お気に入りスコア（この端末のブラウザに保存） */
+const FAVK='ortho-score-fav';
+const favGet=()=>{try{return JSON.parse(localStorage.getItem(FAVK)||'[]').filter(k=>S[k])}catch(e){return []}};
+const favSet=a=>{try{localStorage.setItem(FAVK,JSON.stringify(a))}catch(e){}};
+const optText=k=>{const o=[...$('sc').querySelectorAll('option')].find(o=>o.value===k&&!o.closest('#favGroup'));return o?o.textContent:k};
+function renderFav(){const f=favGet(),k=$('sc').value,on=f.includes(k);
+  $('favBtn').setAttribute('aria-pressed',on);$('favBtn').textContent=on?'★ お気に入り（解除）':'☆ お気に入りに追加';
+  $('favBox').hidden=!f.length;$('favChips').innerHTML=f.map(x=>`<button type="button" data-k="${x}" aria-current="${x===k}">★ ${esc(optText(x))}</button>`).join('');
+  let g=$('favGroup');if(g)g.remove();
+  if(f.length){g=document.createElement('optgroup');g.id='favGroup';g.label='★ お気に入り';f.forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent=optText(x);g.appendChild(o)});$('sc').insertBefore(g,$('sc').firstChild);$('sc').value=k}}
+$('favBtn').addEventListener('click',()=>{const k=$('sc').value;let f=favGet();f=f.includes(k)?f.filter(x=>x!==k):[...f,k];favSet(f);renderFav()});
+$('favChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('sc').value=b.dataset.k;showScore();renderFav()});
+$('sc').addEventListener('change',renderFav);
+{const f=favGet();if(f.length)$('sc').value=f[0]}
+showScore();renderFav();
 
 /* ---------- X-ray angle ---------- */
 const cv=$('cv'),ctx=cv.getContext('2d');let img=null,pts=[],mode='line2',mmPerPx=null,lastDistPx=null;
