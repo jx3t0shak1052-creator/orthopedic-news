@@ -57,6 +57,12 @@ details.cl[open]>summary span::before{content:'▾ '}.fx-bone:first-child{margin
 .fx-notes{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--accent-bg);font-size:13px}.fx-notes ul{margin:4px 0 0;padding-left:1.1em}
 [hidden]{display:none!important}
 button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.seg button{flex:1 1 auto;min-width:44px;min-height:40px;padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font:14px 'Noto Sans JP',sans-serif;line-height:1.25;text-align:left;cursor:pointer}
+.seg button b{font-size:16px;margin-right:4px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
+.seg-src{display:none!important}
+#scoreBox [style*="8.5em"]:has(.seg){grid-template-columns:minmax(0,1fr)!important}
 </style>
 </head>
 <body>
@@ -1204,6 +1210,20 @@ function joaF(p,opt2){return (opt2?`<label class="chk"><input type="checkbox" id
  opt(p+'bl',[[3,'正常'],[2,'軽い障害（頻尿・排尿遅延）'],[1,'高度の障害（残尿感・怒責・失禁など）'],[0,'尿閉']],'膀胱機能')}
 function showScore(){const k=$('sc').value;$('scoreBox').innerHTML=S[k].h();S[k].c()}
 $('sc').addEventListener('change',showScore);
+/* スコア項目：プルダウンをボタン選択に置き換え（元のselectは非表示で値を保持） */
+function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=>{if(sel.id==='sc')return;
+  const opts=[...sel.options];const hasEmpty=opts.some(o=>o.value==='');
+  const box=document.createElement('div');box.className='seg';box.setAttribute('role','group');
+  const lab=sel.id&&root.querySelector(`label[for="${sel.id}"]`);if(lab){box.setAttribute('aria-label',lab.textContent);lab.removeAttribute('for')}
+  opts.filter(o=>o.value!=='').forEach(o=>{const b=document.createElement('button');b.type='button';b.dataset.v=o.value;
+    const t=o.textContent,m=t.match(/^\s*([^：:]+)[：:]\s*(.*)$/);
+    if(m&&m[2]){b.innerHTML=`<b>${esc(m[1])}</b>${esc(m[2])}`}else b.innerHTML=`<b>${esc(t)}</b>`;
+    b.addEventListener('click',()=>{sel.value=(hasEmpty&&sel.value===o.value)?'':o.value;sync();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))});box.appendChild(b)});
+  const sync=()=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel.value));
+  sel.classList.add('seg-src');sel.after(box);sync();sel.addEventListener('change',sync);
+  const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Object.defineProperty(sel,'value',{get(){return d.get.call(sel)},set(v){d.set.call(sel,v);sync()},configurable:true})})}
+new MutationObserver(()=>segify($('scoreBox'))).observe($('scoreBox'),{childList:true,subtree:true});segify($('scoreBox'));
+
 const recalc=e=>{if(e&&e.target&&!e.target.isConnected)return;try{S[$('sc').value].c()}catch(err){}};$('scoreBox').addEventListener('input',recalc);$('scoreBox').addEventListener('change',recalc);
 showScore();
 
