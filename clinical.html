@@ -63,6 +63,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
 .seg-src{display:none!important}
 #scoreBox [style*="8.5em"]:has(.seg){grid-template-columns:minmax(0,1fr)!important}
+.qdi{border-bottom:1px solid var(--border);padding:8px 0}.qdi>label{display:block;font-weight:600;margin-bottom:2px}.qdh{margin:18px 0 4px;padding:5px 10px;border-radius:7px;background:var(--accent-bg);font-size:15px}
+.sinfo{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--accent-bg)}.sreg{flex:none;padding:4px 10px;border-radius:999px;background:var(--accent);color:light-dark(#fff,#0B1220);font-weight:700;font-size:14px}.sinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:13px}.sinfo dt{color:var(--mute)}.sinfo dd{margin:0}
 </style>
 </head>
 <body>
@@ -80,24 +82,24 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 
 <section id="t-score" hidden>
 <div class="card"><label for="sc">スコア</label><select id="sc">
-<optgroup label="肩の機能評価">
-<option value="jsh">JOA スコア（肩関節疾患治療成績判定基準・100点）</option>
-<option value="sh36">Shoulder36（患者立脚肩関節評価法・6ドメイン）</option>
-<option value="jssi">JSS 肩関節不安定症評価法（100点）</option>
-<option value="jsss">JSS 肩のスポーツ能力の評価法（100点）</option>
-<option value="acj">肩鎖関節機能評価法（100点）</option>
-<option value="constant">Constant スコア（100点）</option>
-<option value="ucla">UCLA スコア（35点）</option>
-<option value="ases">ASES スコア（100点）</option>
-<option value="rowe">Rowe スコア（肩関節不安定症・100点）</option>
-<option value="oss">Oxford Shoulder Score（48点）</option>
+<optgroup label="肩関節">
+<option value="jsh">【肩・全般】JOA スコア（100点）</option>
+<option value="sh36">【肩・全般】Shoulder36（患者立脚・6ドメイン）</option>
+<option value="constant">【肩・全般】Constant スコア（100点）</option>
+<option value="ucla">【肩・腱板】UCLA スコア（35点）</option>
+<option value="ases">【肩・全般】ASES スコア（100点）</option>
+<option value="oss">【肩・全般】Oxford Shoulder Score（48点）</option>
+<option value="jssi">【肩・不安定症】JSS 肩関節不安定症評価法（100点）</option>
+<option value="rowe">【肩・不安定症】Rowe スコア（100点）</option>
+<option value="jsss">【肩・スポーツ】JSS 肩のスポーツ能力評価法（100点）</option>
+<option value="acj">【肩鎖関節】肩鎖関節機能評価法（100点）</option>
 </optgroup>
 <optgroup label="脊椎">
-<option value="joa">JOA スコア（頸髄症・17点）と改善率</option>
-<option value="jlbp">JOA スコア（腰痛疾患・29点）と改善率</option>
+<option value="joa">【頸椎】JOA スコア（頸髄症・17点）と改善率</option>
+<option value="jlbp">【腰椎】JOA スコア（腰痛疾患・29点）と改善率</option>
 </optgroup>
-<optgroup label="上肢">
-<option value="qdash">QuickDASH（上肢・0〜100）</option>
+<optgroup label="上肢全体（肩〜手）">
+<option value="qdash">【上肢全体】QuickDASH（0〜100）</option>
 </optgroup>
 </select></div>
 <div class="card" id="scoreBox"></div>
@@ -1069,6 +1071,19 @@ $('cq').addEventListener('input',renderCls);renderCls();
 const SH36=["自宅での日常生活活動をする", "目の高さで新聞を大きく広げる", "患側の手でズボンの後ろポケットに手をのばす", "ジャケットの袖に患側の腕を通す", "セーターを頭からかぶって着る", "衣服を脱ぐ", "ジャケットをハンガーにかける", "頭の後ろで両手を組む", "両手で洗顔をする", "自分で髪をとかす", "患側の手で反対側のわきの下を洗う", "患側の手でシャワーヘッドを持って全身くまなく水を浴びる", "タオルの両端をもって患側の手を上にして背中を洗う", "両手で雑巾（タオル）を絞る", "お盆（トレー）でスープの入った皿を運ぶ", "テーブル上の調味料（醤油、食塩、コショウなど）を患側の手を伸ばしてとる", "食事をする", "エプロンのひもを後ろで結ぶ", "皿をスポンジで洗う", "患側の手で頭より上の棚に皿を置く", "患側の手で、水がいっぱい入ったやかんを持つ", "拍手を10回する", "両手を挙げて背伸びをする", "患側を下にして寝る", "十分な睡眠がとれる", "過去1週間疲れなく過せた", "両手を横に水平に挙げ1分間保つ", "左右の手を前後に振って歩く", "日常生活で、普段患側（悪い方）を使って行うことを、健側（良い方）を使わずに出来る", "患側の手で目の高さの窓を拭く", "自宅近くでの買い物をする", "傘（ワンタッチでないもの）を患側の手で開く", "バスや電車を利用する", "患側の手でバスや電車のつり革につかまる", "リクリエーションレベルの運動で肩（上肢）を使う", "競技レベルの運動で肩（上肢）を使う"];
 const SH36D=[["疼痛", [3, 16, 22, 24, 28, 32]], ["可動域", [2, 4, 5, 7, 8, 9, 11, 12, 18]], ["筋力", [13, 20, 23, 27, 29, 34]], ["健康感", [1, 17, 25, 26, 31, 33]], ["日常生活機能", [6, 10, 14, 15, 19, 21, 30]], ["スポーツ能力", [35, 36]]];
 
+const D5=['全く困難なし','少し困難','中等度困難','非常に困難','できない'];
+const OSSQ=[['肩の痛みは、最もひどい時でどの程度でしたか',['なし','ごく軽い','軽い','中等度','強い']],
+ ['肩のせいで、服を着るのに困ったことがありましたか',['全く困らない','少し困った','中等度困った','非常に困った','できない']],
+ ['肩のせいで、車の乗り降りや公共交通機関の利用に困ったことがありましたか',['全く困らない','少し困った','中等度困った','非常に困った','できない']],
+ ['ナイフとフォークを同時に使えましたか',['問題なく使えた','少し困難','中等度困難','非常に困難','使えない']],
+ ['日々の買い物を一人でできましたか',['問題なくできた','少し困難','中等度困難','非常に困難','できない']],
+ ['食事の皿をのせたお盆を持って、部屋の中を運べましたか',['問題なくできた','少し困難','中等度困難','非常に困難','できない']],
+ ['患側の手で髪をとかしたり、ブラシをかけたりできましたか',['問題なくできた','少し困難','中等度困難','非常に困難','できない']],
+ ['肩のふだんの痛みはどの程度でしたか',['なし','ごく軽い','軽い','中等度','強い']],
+ ['患側の手で、衣服をクローゼットのハンガーにかけられましたか',['問題なくできた','少し困難','中等度困難','非常に困難','できない']],
+ ['両わきの下を洗って拭くことができましたか',['問題なくできた','少し困難','中等度困難','非常に困難','できない']],
+ ['肩の痛みは、ふだんの仕事（家事を含む）をどの程度妨げましたか',['全く妨げない','少し','中等度','かなり','全面的に']],
+ ['夜、寝床で肩の痛みに悩まされましたか',['一晩もない','1〜2晩','何晩か','ほとんど毎晩','毎晩']]];
 const opt=(id,arr,lab)=>`<label for="${id}">${lab}</label><select id="${id}">${arr.map(([v,t])=>`<option value="${v}">${v}：${esc(t)}</option>`).join('')}</select>`;
 const S={
 joa:{h:()=>`<p class="sub">日本整形外科学会 頸髄症治療成績判定基準（17点法）。術前と術後を入れると改善率（平林法）も計算します。</p>
@@ -1174,8 +1189,9 @@ rowe:{h:()=>`<p class="sub">肩関節不安定症の術後評価（安定性50�
 <div>${opt('rf',[[30,'仕事・スポーツに制限なし、不快感はほとんどない'],[25,'軽い制限と、わずかな不快感'],[10,'中等度の制限と不快感'],[0,'著しい制限と痛み']],'機能')}</div></div><div class="res" id="r"></div>`,
  c:()=>{const t=+$('rs').value+ +$('rm').value+ +$('rf').value;const g=t>=90?'Excellent':t>=75?'Good':t>=51?'Fair':'Poor';
   $('r').innerHTML=`<strong>${t}</strong><span>/ 100点 ・ ${g}（90以上 Excellent、75〜89 Good、51〜74 Fair、50以下 Poor）</span>`}},
-oss:{h:()=>`<p class="sub">患者の自己記入式12項目（各0〜4点、4が最も良い）。合計48点で、高いほど良好です。項目の文面は正式な調査票を使ってください。</p>
-<div class="qd">${Array.from({length:12},(_,i)=>`<div><label for="os${i}">項目${i+1}</label><select id="os${i}"><option value="">未回答</option>${[4,3,2,1,0].map(v=>`<option>${v}</option>`).join('')}</select></div>`).join('')}</div><div class="res" id="r"></div>`,
+oss:{h:()=>`<p class="sub">患者の自己記入式12項目（各0〜4点、4が最も良い）。合計48点で、高いほど良好です。</p>
+${OSSQ.map(([t,o],i)=>`<div class="qdi"><label for="os${i}">${i+1}．${t}</label><select id="os${i}"><option value="">未回答</option>${o.map((l,k)=>`<option value="${4-k}">${4-k}：${l}</option>`).join('')}</select></div>`).join('')}<div class="res" id="r"></div>
+<p class="pt">過去4週間の状態について答えます。項目は英語原版（Dawson ら 1996）の要旨を日本語にしたもので、研究や正式な記録には正式な日本語版調査票を使ってください。</p>`,
  c:()=>{const a=[];for(let i=0;i<12;i++){const v=$('os'+i).value;if(v!=='')a.push(+v)}
   $('r').innerHTML=a.length<12?`<span>あと ${12-a.length} 項目の回答が必要です</span>`:`<strong>${a.reduce((x,y)=>x+y,0)}</strong><span>/ 48点（高いほど良好）</span>`}},
 ucla:{h:()=>`<p class="sub">痛み10・機能10・前方挙上5・挙上筋力5・満足度5の35点満点。</p><div class="grid">
@@ -1186,16 +1202,33 @@ ucla:{h:()=>`<p class="sub">痛み10・機能10・前方挙上5・挙上筋力5�
 <div>${opt('uz',[[5,'満足'],[0,'不満']],'患者満足度')}</div></div><div class="res" id="r"></div>`,
  c:()=>{const t=['up','uf','ue','us','uz'].reduce((a,k)=>a+ +$(k).value,0);const g=t>=34?'Excellent':t>=28?'Good':t>=21?'Fair':'Poor';
   $('r').innerHTML=`<strong>${t}</strong><span>/ 35点 ・ ${g}（34以上 Excellent、28〜33 Good、21〜27 Fair、20以下 Poor）</span>`}},
-ases:{h:()=>`<p class="sub">患者の自己記入式。痛み（VAS 0〜10）と、患側での日常動作10項目（各0〜3点）から計算します。項目の文面は正式な調査票を使ってください。</p>
-<label for="av">痛み VAS（0＝なし〜10＝最悪）</label><input type="number" id="av" min="0" max="10" step="0.5" value="2">
-<label>日常動作 10項目（0＝できない、1＝とても難しい、2＝少し難しい、3＝難しくない）</label>
-<div class="qd">${Array.from({length:10},(_,i)=>`<div><label for="ad${i}">項目${i+1}</label><select id="ad${i}">${[3,2,1,0].map(v=>`<option>${v}</option>`).join('')}</select></div>`).join('')}</div><div class="res" id="r"></div>`,
+ases:{h:()=>`<p class="sub">患者の自己記入式。痛み（VAS 0〜10）と、患側の腕での日常動作10項目（各0〜3点）から計算します。</p>
+<label for="av">今日の痛みの程度 VAS（0＝痛みなし〜10＝考えうる最悪の痛み）</label><input type="number" id="av" min="0" max="10" step="0.5" value="2">
+<h4 class="qdh">日常動作（患側の腕で行うと）</h4>
+${['上着を着る','痛い側（患側）を下にして寝る','背中を洗う・背中でブラジャーのホックをとめる','トイレの後始末をする','髪をとかす','高い棚に手を伸ばす','約4.5kg（10ポンド）の物を肩より上に持ち上げる','ボールを上手投げで投げる','いつもの仕事をする','いつものスポーツをする'].map((t,i)=>`<div class="qdi"><label for="ad${i}">${i+1}．${t}</label><select id="ad${i}">${[[3,'難しくない'],[2,'少し難しい'],[1,'とても難しい'],[0,'できない']].map(([v,l])=>`<option value="${v}">${v}：${l}</option>`).join('')}</select></div>`).join('')}<div class="res" id="r"></div>`,
  c:()=>{const v=Math.min(10,Math.max(0,+$('av').value||0));let s=0;for(let i=0;i<10;i++)s+=+$('ad'+i).value;const t=(10-v)*5+s*5/3;
   $('r').innerHTML=`<strong>${t.toFixed(1)}</strong><span>/ 100点（痛み ${((10-v)*5).toFixed(1)}・機能 ${(s*5/3).toFixed(1)}）</span>`}},
-qdash:{h:()=>`<p class="sub">11項目（各1〜5）。10項目以上の回答が必要です。項目の文面は正式な調査票を使ってください。</p>
-<div class="qd">${Array.from({length:11},(_,i)=>`<div><label for="q${i}">項目${i+1}</label><select id="q${i}"><option value="">未回答</option>${[1,2,3,4,5].map(v=>`<option>${v}</option>`).join('')}</select></div>`).join('')}</div><div class="res" id="r"></div>`,
- c:()=>{const a=[];for(let i=0;i<11;i++){const v=$('q'+i).value;if(v)a.push(+v)}
-  $('r').innerHTML=a.length<10?`<span>あと ${10-a.length} 項目の回答が必要です</span>`:`<strong>${((a.reduce((x,y)=>x+y,0)/a.length-1)*25).toFixed(1)}</strong><span>/ 100（0＝障害なし、100＝最も重い障害）</span>`}}
+qdash:{h:()=>{const D=['全く困難なし','やや困難','中等度困難','かなり困難','できなかった'],A=x=>['まったくなかった','ややあった','中等度あった','かなりあった',x];
+  const Q=[['きつめのまたは新しいビンのフタを開ける',D],['重労働の家事をする（壁ふきや床掃除など）',D],['買い物バックや書類かばんを持ち運ぶ',D],['背中を洗う',D],['食事でナイフを使う',D],['軽いレクリェーションをする（例：トランプ、編み物、碁、将棋など）',D],
+   ['腕・肩・手の障害が、家族、友人、隣人、あるいは仲間との正常な社会生活をどの程度妨げましたか',A('極度にあった')],['腕・肩・手の障害によって先週の仕事・日常生活に制限がありましたか',['制限なし','やや制限','中等度制限','かなり制限','極度に制限']],
+   ['腕・肩・手に痛みがある',A('何もできないほど')],['腕・肩・手がチクチク痛む（ピンや針を刺したような痛み）',A('何もできないほど')],['腕・肩・手の痛みによって眠れないときがありましたか',A('眠れないほど')]];
+  const W=['仕事において、いつもの活動ができましたか','腕・肩・手の痛みのために仕事が制限されましたか','自分の思うように仕事ができましたか','いつもと同じ時間仕事ができましたか'];
+  const SP=['スポーツ、もしくは楽器演奏においていつもの活動ができましたか','腕、肩、手の痛みのために活動がどの程度制限されましたか','自分の思うように活動ができましたか','いつもと同じ時間できましたか'];
+  const it=(id,n,t,o)=>`<div class="qdi"><label for="${id}">${n}．${esc(t)}</label><select id="${id}"><option value="">未回答</option>${o.map((x,k)=>`<option value="${k+1}">${k+1}：${esc(x)}</option>`).join('')}</select></div>`;
+  return `<p class="sub">上肢障害評価表（QuickDASH・日本手外科学会版）。先週1週間の状態で答えます。左右どちらの手を使ったかは問いません。選んだボタンをもう一度押すと未回答に戻ります。</p>
+<h4 class="qdh">機能障害／症状（必須・11項目）</h4><p class="sub">先週1週間に次の動作ができたか</p>
+${Q.slice(0,8).map((q,i)=>it('q'+i,i+1,q[0],q[1])).join('')}
+<p class="sub">先週1週間の症状</p>${Q.slice(8).map((q,i)=>it('q'+(i+8),i+9,q[0],q[1])).join('')}
+<div class="res" id="r"></div>
+<h4 class="qdh">仕事（選択項目）</h4><label class="chk"><input type="checkbox" id="qwN"> 働いていない（回答不要）</label>
+<div id="qwB">${W.map((t,i)=>it('qw'+i,i+1,t,D)).join('')}</div><div class="res" id="rw"></div>
+<h4 class="qdh">スポーツ／芸術活動（選択項目）</h4><label class="chk"><input type="checkbox" id="qsN"> 楽器の演奏やスポーツをしない（回答不要）</label>
+<div id="qsB">${SP.map((t,i)=>it('qs'+i,i+1,t,D)).join('')}</div><div class="res" id="rs"></div>
+<p class="pt">計算式：([回答の合計 ÷ 回答数] − 1) × 25。機能障害／症状は2項目以上の欠損で計算不可、選択項目は1項目でも欠損すると計算不可。点数が高いほど障害が大きい。<br>©Institute for Work &amp; Health 2006. 日本語版：日本手外科学会 機能評価委員会</p>`},
+ c:()=>{const a=[];for(let i=0;i<11;i++){const v=$('q'+i).value;if(v)a.push(+v)}const f=x=>((x.reduce((s,y)=>s+y,0)/x.length-1)*25).toFixed(1);
+  $('r').innerHTML=a.length<10?`<span>機能障害／症状：あと ${10-a.length} 項目の回答が必要です（11項目中 ${a.length} 項目回答）</span>`:`<strong>${f(a)}</strong><span>/ 100（機能障害／症状 ${a.length}/11項目）0＝障害なし、100＝最も重い障害</span>`;
+  for(const [k,el] of [['qw','rw'],['qs','rs']]){const na=$(k+'N').checked;$(k+'B').hidden=na;const b=[];for(let i=0;i<4;i++){const v=$(k+i).value;if(v)b.push(+v)}
+   $(el).innerHTML=na?'<span>対象外</span>':b.length<4?`<span>あと ${4-b.length} 項目の回答が必要です</span>`:`<strong>${f(b)}</strong><span>/ 100（${k==='qw'?'仕事':'スポーツ／芸術活動'}）</span>`}}}
 };
 function lbpF(p){return opt(p+'lp',[[3,'全くない'],[2,'時に軽い腰痛'],[1,'常に腰痛、または時にかなりの腰痛'],[0,'常に激しい腰痛']],'腰痛')+
  opt(p+'ll',[[3,'全くない'],[2,'時に軽い下肢痛・しびれ'],[1,'常に、または時にかなりの下肢痛・しびれ'],[0,'常に激しい下肢痛・しびれ']],'下肢痛・しびれ')+
@@ -1208,7 +1241,22 @@ function joaF(p,opt2){return (opt2?`<label class="chk"><input type="checkbox" id
  opt(p+'le',[[4,'正常'],[3,'支持なしで歩けるがぎこちない'],[2,'平地は支持なし、階段は支持が必要'],[1,'平地でも支持が必要'],[0,'歩行できない']],'下肢運動機能')+
  opt(p+'su',[[2,'正常'],[1,'軽い障害'],[0,'明らかな障害']],'知覚：上肢')+opt(p+'st',[[2,'正常'],[1,'軽い障害'],[0,'明らかな障害']],'知覚：体幹')+opt(p+'sl',[[2,'正常'],[1,'軽い障害'],[0,'明らかな障害']],'知覚：下肢')+
  opt(p+'bl',[[3,'正常'],[2,'軽い障害（頻尿・排尿遅延）'],[1,'高度の障害（残尿感・怒責・失禁など）'],[0,'尿閉']],'膀胱機能')}
-function showScore(){const k=$('sc').value;$('scoreBox').innerHTML=S[k].h();S[k].c()}
+const SMETA={
+ jsh:['肩関節','肩関節疾患全般（腱板断裂・凍結肩・変形性肩関節症・骨折後など）','医師評価','日本整形外科学会 肩関節疾患治療成績判定基準'],
+ sh36:['肩関節','肩関節疾患全般','患者立脚（自己記入）','日本肩関節学会'],
+ constant:['肩関節','肩関節疾患全般（特に腱板断裂・骨折後）','医師評価＋患者申告','Constant & Murley 1987'],
+ ucla:['肩関節','腱板断裂・腱板修復術後','医師評価＋患者申告','UCLA'],
+ ases:['肩関節','肩関節疾患全般','患者立脚（痛み・ADL）','American Shoulder and Elbow Surgeons'],
+ oss:['肩関節','肩関節疾患全般（主に変性疾患・術後）','患者立脚（自己記入）','Oxford'],
+ jssi:['肩関節','肩関節不安定症（反復性脱臼・亜脱臼）','医師評価','日本肩関節学会'],
+ rowe:['肩関節','肩関節不安定症（Bankart 修復術後など）','医師評価','Rowe 1978'],
+ jsss:['肩関節','スポーツ選手の肩障害（投球障害肩など）','医師評価','日本肩関節学会'],
+ acj:['肩鎖関節','肩鎖関節脱臼・鎖骨遠位端骨折など','医師評価','日本肩関節学会'],
+ joa:['頸椎','頸髄症（頸椎症性脊髄症・後縦靱帯骨化症など）','医師評価','日本整形外科学会'],
+ jlbp:['腰椎','腰痛疾患（腰部脊柱管狭窄症・腰椎椎間板ヘルニアなど）','医師評価','日本整形外科学会'],
+ qdash:['上肢全体（肩・肘・手）','上肢の障害全般（部位・疾患を問わない）','患者立脚（自己記入）','Institute for Work & Health / 日本手外科学会']};
+function scoreInfo(k){const m=SMETA[k];if(!m)return'';return `<div class="sinfo"><span class="sreg">${esc(m[0])}</span><dl><dt>対象</dt><dd>${esc(m[1])}</dd><dt>評価者</dt><dd>${esc(m[2])}</dd><dt>出典</dt><dd>${esc(m[3])}</dd></dl></div>`}
+function showScore(){const k=$('sc').value;$('scoreBox').innerHTML=scoreInfo(k)+S[k].h();S[k].c()}
 $('sc').addEventListener('change',showScore);
 /* スコア項目：プルダウンをボタン選択に置き換え（元のselectは非表示で値を保持） */
 function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=>{if(sel.id==='sc')return;

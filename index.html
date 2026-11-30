@@ -1369,6 +1369,7 @@ function syncFrameTheme(){
 }
 
 /* ──── 組み込みツール（算定計算・臨床ツール・全身麻酔） ──── */
+const TOOLS_VER="20261130b";
 const FRAME_TOOLS={santei:{src:"santei.html",title:"手術料 算定計算"},tools:{src:"clinical.html",title:"整形外科 臨床ツール"},anes:{src:"anesthesia.html",title:"全身麻酔 投与量・管理ツール"},rehab:{src:"rehab.html",title:"術後リハ プロトコル帳"}};
 const REHAB_URL="https://claude.ai/artifact/Q6bYCZGMBCntJAyKDEW9MR";
 function renderFrameTool(mode){
@@ -1376,7 +1377,7 @@ function renderFrameTool(mode){
   const t=FRAME_TOOLS[mode];const content=document.getElementById("content");
   if(content.dataset.frame===mode) return;
   content.dataset.frame=mode;
-  content.innerHTML=`<section class="tool-frame">${toolBar(t.title)}<iframe src="${t.src}" title="${t.title}" onload="syncFrameTheme()"></iframe><p class="tool-open"><a href="${t.src}" target="_blank" rel="noopener">新しいタブで開く</a></p></section>`;
+  content.innerHTML=`<section class="tool-frame">${toolBar(t.title)}<iframe src="${t.src}?v=${TOOLS_VER}" title="${t.title}" onload="syncFrameTheme()"></iframe><p class="tool-open"><a href="${t.src}" target="_blank" rel="noopener">新しいタブで開く</a></p></section>`;
 }
 function renderRehab(){
   document.getElementById("countLabel").textContent="";document.getElementById("subLabel").textContent="";
