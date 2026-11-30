@@ -72,6 +72,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #scoreBar .sb i{font-style:normal;font-size:12px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #scoreBar .sb em{font-style:normal;font-size:12px;font-weight:700;flex:none;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
 #t-score:not([hidden]){padding-bottom:var(--sbh,0px)}
+.seg.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.seg.scale button{min-width:0;padding:6px 0;text-align:center}.seg.scale button b{margin:0;font-size:15px}
+.seg.scale .scale-cap{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.jt{overflow-x:auto;margin:6px 0 10px}.jt table{border-collapse:collapse;width:100%;font-size:14px}.jt th,.jt td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:center}.jt td:first-child{text-align:left;white-space:nowrap}.jt input{width:24px;height:24px;margin:0;accent-color:var(--accent)}
 </style>
 </head>
 <body>
@@ -107,6 +111,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 </optgroup>
 <optgroup label="上肢全体（肩〜手）">
 <option value="qdash">【上肢全体】QuickDASH（0〜100）</option>
+<option value="hand20">【手・上肢】Hand20（0〜100）</option>
 </optgroup>
 <optgroup label="脊椎">
 <option value="joa">【頸椎】JOA スコア（頸髄症・17点）と改善率</option>
@@ -119,6 +124,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 </optgroup>
 <optgroup label="足・足関節">
 <option value="jssf">【足・足関節】JSSF 判定基準（後足部・中足部・母趾・小趾）</option>
+</optgroup>
+<optgroup label="関節リウマチ">
+<option value="ra2010">【関節リウマチ】ACR/EULAR 2010 分類基準（10点）</option>
+<option value="das28">【関節リウマチ】疾患活動性 DAS28・SDAI・CDAI</option>
 </optgroup>
 <optgroup label="外傷・全般">
 <option value="mess">【重度四肢外傷】MESS</option>
@@ -1019,6 +1028,30 @@ const TRUNK={
 };
 Object.assign(_registry,TRUNK);
 
+/* ===== 関節リウマチ：MCP 関節の模式図（上が中手骨頭、下が基節骨） ===== */
+const RMC=[[48,0],[72,0],[72,38],[76,50],[77,60],[72,68],[60,71],[48,68],[43,60],[44,50],[48,38]];
+const RPP=g=>[[43,g+79],[50,g+74],[60,g+76],[70,g+74],[77,g+79],[75,g+90],[70,g+98],[70,140],[50,140],[50,g+98],[45,g+90]];
+function raJoint(c,p,o={}){/* o:{swell,porosis,gap(関節裂隙の狭小化 0〜6),eros(0〜3),subl,ank,mutil} */
+  const gap=o.gap||0;
+  if(o.swell){c.drawOval(Rect.fromCenter({center:Offset(60,73),width:58,height:44}),{style:'fill',color:Color(0xFFF8BBD0).withValues({alpha:0.45})});c.drawOval(Rect.fromCenter({center:Offset(60,73),width:58,height:44}),strokePaint(Color(0xFFE91E63).withValues({alpha:0.5}),1))}
+  let mc=RMC,pp=RPP(-gap);
+  if(o.mutil){mc=[[48,0],[72,0],[72,36],[70,50],[65,62],[60,68],[55,62],[50,50],[48,36]];pp=[[42,62],[48,70],[54,74],[60,75],[66,74],[72,70],[78,62],[78,74],[73,86],[70,98],[70,140],[50,140],[50,98],[47,86],[42,74]]}
+  if(o.ank){const g=-6;pp=RPP(g)}
+  const M=SP(mc),P=SP(pp);
+  c.save();if(o.subl){c.translate(60,76);c.rotate(0.32);c.translate(-60,-76);c.translate(9,-3)}drawBone(c,P,p);c.restore();drawBone(c,M,p);
+  if(o.ank){c.drawRect(Rect.fromLTRB(45.5,62,75.5,74),fillPaint(p.boneFill));sLine(c,[[44,60],[45,68],[44,74]],strokePaint(p.boneLine,1.3));sLine(c,[[77,60],[76,68],[76,74]],strokePaint(p.boneLine,1.3));
+    for(const y of [64,68,72])c.drawLine(Offset(50,y),Offset(70,y+1),strokePaint(p.boneLine.withValues({alpha:0.25}),0.8))}
+  if(o.porosis){const g=c.x.globalCompositeOperation;c.x.globalCompositeOperation='destination-out';c.drawRect(Rect.fromLTRB(40,48,80,98),fillPaint(Color(0xFF000000).withValues({alpha:0.35})));c.x.globalCompositeOperation=g;
+    for(let x=48;x<74;x+=5)for(let y=52;y<96;y+=5){if(y>66&&y<78)continue;c.drawCircle(Offset(x+(y%2),y),0.7,{style:'fill',color:p.boneLine.withValues({alpha:0.35})})}}
+  const er=o.eros||0;const spots=[[43.5,57],[76.5,57],[44.5,82-gap],[75.5,82-gap],[44,50],[76,50]].slice(0,er*2);
+  for(const [x,y] of spots){const z=SP(Array.from({length:10},(_,k)=>{const t=k/10*2*Math.PI;return [x+(x<60?1.5:-1.5)+4.4*Math.cos(t),y+3.6*Math.sin(t)]}));erase(c,z);c.drawPath(z,strokePaint(p.boneLine,1))}
+  if(o.label)arrow(c,p,o.label[0],o.label[1])}
+const RA={
+ steinbrocker:{caption:'MCP 関節の模式図（上が中手骨頭、下が基節骨）。桃色は滑膜炎による腫脹、点描は骨粗鬆症',panels:[P_('I','初期',(c,p)=>raJoint(c,p,{swell:true,porosis:true})),P_('II','中等度',(c,p)=>raJoint(c,p,{swell:true,porosis:true,gap:2.5,eros:1})),P_('III','高度',(c,p)=>raJoint(c,p,{porosis:true,gap:3.5,eros:2,subl:true})),P_('IV','末期',(c,p)=>raJoint(c,p,{porosis:true,ank:true,eros:1}))]},
+ larsen:{caption:'MCP 関節の模式図。基準 X 線写真との比較で 0〜V の6段階に分ける',panels:[P_('0','正常',(c,p)=>raJoint(c,p,{})),P_('I','軽度の異常',(c,p)=>raJoint(c,p,{swell:true,porosis:true,gap:1})),P_('II','明らかな初期変化',(c,p)=>raJoint(c,p,{porosis:true,gap:2,eros:1})),P_('III','中等度の破壊',(c,p)=>raJoint(c,p,{porosis:true,gap:3.5,eros:2})),P_('IV','高度の破壊',(c,p)=>raJoint(c,p,{porosis:true,gap:5,eros:3})),P_('V','ムチランス',(c,p)=>raJoint(c,p,{mutil:true}))]}
+};
+Object.assign(_registry,RA);
+
 /*ANAT_END*/
 </script>
 <script>
@@ -1053,12 +1086,48 @@ FX.push({id:'sci',name:'脊髄損傷',englishName:'Spinal Cord Injury',group:'sp
  notes:['現在は改良版の ASIA Impairment Scale（AIS）が国際標準。AIS では仙髄領域（S4-5）の感覚・肛門括約筋の随意収縮の有無で完全／不完全を判定し、C と D は損傷高位以下の key muscle の半数以上が MMT 3 以上かどうかで分ける。','受傷直後は脊髄ショックで完全麻痺に見えることがあり、球海綿体反射の回復後に再評価する。'],
  reference:'Frankel HL, et al. Paraplegia 1969;7:179-192'}]});
 
+FXG.ra='関節リウマチ';
+FX.push({id:'ra',name:'関節リウマチ',englishName:'Rheumatoid Arthritis',group:'ra',overview:'病期（X線像）、機能障害度、X線の関節破壊度、分類基準。疾患活動性（DAS28・CDAI・SDAI）は別に評価する。',classifications:[
+ {id:'acr_eular2010',name:'ACR/EULAR 2010 分類基準',region:'関節リウマチの分類（診断）',shortDesc:'1関節以上に明らかな滑膜炎があり、他の疾患で説明できない患者が対象。A〜Dの合計が6点以上で関節リウマチと分類する。スコア計算タブで計算できる。',entries:[
+  {code:'A',name:'関節病変',desc:'',children:[{code:'0',name:'大関節1か所',desc:'',children:[]},{code:'1',name:'大関節2〜10か所',desc:'',children:[]},{code:'2',name:'小関節1〜3か所（大関節の有無は問わない）',desc:'',children:[]},{code:'3',name:'小関節4〜10か所（大関節の有無は問わない）',desc:'',children:[]},{code:'5',name:'10か所を超える（少なくとも1か所は小関節）',desc:'',children:[]}]},
+  {code:'B',name:'血清学的検査（RF・抗CCP抗体）',desc:'',children:[{code:'0',name:'RF・ACPA ともに陰性',desc:'',children:[]},{code:'2',name:'RF または ACPA が低値陽性（基準値上限の3倍以下）',desc:'',children:[]},{code:'3',name:'RF または ACPA が高値陽性（基準値上限の3倍を超える）',desc:'',children:[]}]},
+  {code:'C',name:'急性期反応物質',desc:'',children:[{code:'0',name:'CRP・ESR ともに正常',desc:'',children:[]},{code:'1',name:'CRP または ESR が異常',desc:'',children:[]}]},
+  {code:'D',name:'症状の持続期間',desc:'',children:[{code:'0',name:'6週未満',desc:'',children:[]},{code:'1',name:'6週以上',desc:'',children:[]}]}],
+  notes:['大関節：肩・肘・股・膝・足関節。小関節：MCP・PIP・第2〜5 MTP・母指IP・手関節。DIP・第1 CMC・第1 MTP は評価から除く。','6点未満でも、経過中に基準を満たせば関節リウマチと分類できる。典型的な骨びらんがあれば、基準を満たさなくても関節リウマチと分類してよい。'],reference:'Aletaha D, et al. Arthritis Rheum 2010;62:2569-81.'},
+ {id:'steinbrocker',name:'Steinbrocker 病期分類（Stage）',region:'X線像による病期',shortDesc:'X線所見を中心に、関節の破壊と変形の進行度で I〜IV の4段階に分ける。',entries:[
+  {code:'I',name:'初期',desc:'X線上、骨破壊はない（骨粗鬆症はあってもよい）',children:[]},
+  {code:'II',name:'中等度進行期',desc:'X線上、骨粗鬆症があり、軽度の軟骨下骨の破壊や軟骨破壊はあってもよい。関節変形はない。関節周囲の筋萎縮、関節外軟部組織の病変（結節・腱鞘炎など）はあってもよい',children:[]},
+  {code:'III',name:'高度進行期',desc:'骨粗鬆症に加え、X線上で軟骨および骨の破壊がある。亜脱臼・尺側偏位・過伸展などの関節変形があるが、線維性・骨性強直はない。広範な筋萎縮',children:[]},
+  {code:'IV',name:'末期',desc:'線維性または骨性強直がある。それ以外は Stage III の基準を満たす',children:[]}],
+  notes:['最も進行した関節で判定する。'],reference:'Steinbrocker O, et al. JAMA 1949;140:659-62.'},
+ {id:'steinbrocker_class',name:'Steinbrocker 機能分類（Class）',region:'日常生活の機能障害度',shortDesc:'身体機能と日常生活の自立度で I〜IV の4段階に分ける。',entries:[
+  {code:'I',name:'機能障害なし',desc:'身体機能は完全で、不自由なしに普通の仕事は全部できる',children:[]},
+  {code:'II',name:'軽度',desc:'動作の際に1か所以上の関節に苦痛があったり運動制限があっても、普通の活動なら何とかできる',children:[]},
+  {code:'III',name:'中等度',desc:'普通の仕事や身の回りのことがごくわずかできるか、ほとんどできない',children:[]},
+  {code:'IV',name:'高度',desc:'寝たきり、あるいは車椅子に座ったきりで、身の回りのこともほとんど、または全くできない',children:[]}],
+  notes:['現在は改訂版の ACR 機能分類（1991）も広く使われる。'],reference:'Steinbrocker O, et al. JAMA 1949;140:659-62.'},
+ {id:'acr_class1991',name:'ACR 改訂機能分類（1991）',region:'日常生活の機能障害度',shortDesc:'身の回り・職業的活動・非職業的活動（余暇など）のどこまでできるかで I〜IV に分ける。',entries:[
+  {code:'I',name:'',desc:'日常生活動作（身の回り、職業的活動、非職業的活動）を完全に行える',children:[]},
+  {code:'II',name:'',desc:'身の回りと職業的活動は行えるが、非職業的活動は制限される',children:[]},
+  {code:'III',name:'',desc:'身の回りは行えるが、職業的活動と非職業的活動は制限される',children:[]},
+  {code:'IV',name:'',desc:'身の回り、職業的活動、非職業的活動のいずれも制限される',children:[]}],
+  notes:['身の回り：着衣・食事・入浴・整容・排泄。非職業的活動：余暇・レクリエーション。職業的活動：仕事・学業・家事（患者の希望や年齢・性別に応じたもの）。'],reference:'Hochberg MC, et al. Arthritis Rheum 1992;35:498-502.'},
+ {id:'larsen',name:'Larsen 分類（Grade）',region:'X線像による関節破壊度',shortDesc:'各関節の X線像を標準写真と比べ、0〜V の6段階で評価する。',entries:[
+  {code:'0',name:'正常',desc:'正常。関節炎と関係のない変化（辺縁の骨化など）はあってもよい',children:[]},
+  {code:'I',name:'軽度の異常',desc:'関節周囲の軟部組織腫脹、関節周囲の骨粗鬆症、軽度の関節裂隙狭小化のいずれか1つ以上',children:[]},
+  {code:'II',name:'明らかな初期変化',desc:'骨びらんと関節裂隙狭小化。荷重関節以外では骨びらんが必須',children:[]},
+  {code:'III',name:'中等度の破壊',desc:'骨びらんと関節裂隙狭小化（どの関節でも骨びらんが必須）',children:[]},
+  {code:'IV',name:'高度の破壊',desc:'骨びらんと関節裂隙狭小化。荷重関節では骨の変形がある',children:[]},
+  {code:'V',name:'ムチランス変化',desc:'本来の関節面が消失し、荷重関節では著しい変形がある',children:[]}],
+  notes:['手・足・大関節それぞれに標準写真が用意されている。'],reference:'Larsen A, et al. Acta Radiol Diagn 1977;18:481-91.'}
+]});
+
 /* 身体の上から下へ並べ替え（追加分は手指・膝へ振り分け） */
 (function(){const ex=FX.find(b=>b.id==='extra');if(ex){FX.splice(FX.indexOf(ex),1);delete FXG.extra;
   const pick=ids=>ex.classifications.filter(c=>ids.includes(c.id));
   FX.push({id:'finger',name:'手指（切断・腱損傷）',englishName:'Finger',group:'hand',overview:'',classifications:pick(['tamai','ishikawa','flexor_zone','extensor_zone'])});
   FX.push({id:'knee_oa',name:'膝関節（変形性膝関節症）',englishName:'Knee OA',group:'lowerLimb',overview:'',classifications:pick(['kl'])});}
- const ORDER=['cervical_spine','spine','sci','clavicle','acj','proximal_humerus','humeral_shaft','distal_humerus','radial_head','forearm_shaft','distal_radius','carpal','finger','pelvic_ring','acetabulum','femoral_head','femoral_neck','trochanteric','femoral_shaft','distal_femur','patella','knee_oa','tibial_plateau','tibial_shaft','pilon','ankle','talus','calcaneus','metatarsal','general'];
+ const ORDER=['cervical_spine','spine','sci','clavicle','acj','proximal_humerus','humeral_shaft','distal_humerus','radial_head','forearm_shaft','distal_radius','carpal','finger','pelvic_ring','acetabulum','femoral_head','femoral_neck','trochanteric','femoral_shaft','distal_femur','patella','knee_oa','tibial_plateau','tibial_shaft','pilon','ankle','talus','calcaneus','metatarsal','ra','general'];
  const rank=b=>{const i=ORDER.indexOf(b.id);return i<0?ORDER.length:i};FX.sort((a,b)=>rank(a)-rank(b));})();
 
 let fxGroup='all';const fxOpen=new Set();
@@ -1339,6 +1408,39 @@ ${Q.map(([t,o],i)=>`<div class="qdi"><label for="lq${i}">${i+1}．${t}</label><s
   let sum=0,n=0;for(let i=0;i<25;i++){const v=$('lq'+i).value;if(v!==''){sum+=+v;n++}}const s25=n<25?null:sum>=24?3:sum>=16?2:sum>=7?1:0;
   const all=Math.max(st,s2,s25??0);const L=d=>d?'ロコモ度'+d:'該当なし';
   $('r').innerHTML=`<strong>${L(all)}</strong><span>（立ち上がり：${L(st)}・2ステップ：${!w||!h?'未入力':`${r2.toFixed(2)} ${L(s2)}`}・ロコモ25：${n<25?`あと${25-n}項目`:`${sum}点 ${L(s25)}`}）${n<25?' ※ロコモ25は全項目回答後に判定に反映':''}</span>`}},
+hand20:{h:()=>{const N='全く問題ない',X='全くできない';
+  const Q=[['両手で洗顔する'],['両手の爪を切る（爪きりを使って）'],['両手でのシャツのボタンのかけはずし'],['わるいほうの手でコインを拾う'],['わるいほうの手で蛇口をひねる'],['両手を使って牛乳パックを開ける'],['ペットボトルのフタを開ける'],['タオルをかたく絞る'],['包丁でリンゴの皮をむく'],['わるいほうの手で円形のドアノブを回し、重いドアを開ける'],
+   ['頭上の棚に両手で重いカバンをのせる（5kgのカバン）'],['洗濯物を洗濯バサミを使って干す'],['両手で髪を洗う'],['わるいほうの手で新聞のページをめくる'],['力仕事を精一杯できる'],['わるいほうの手を人前に出しても美容的に気にならない','全く気にならない','とても気になる'],['趣味ができる（絵、裁縫、スポーツなど）'],['日常生活が普通にできる'],['わるいほうの手はどの程度痛いですか','全く痛くない','耐えられない'],['わるいほうの手のために自信を失っている','全く問題ない','自信がない']];
+  return `<p class="sub">上肢機能評価 Hand20（日本手外科学会）。先週1週間の状態で、各動作がどの程度できたかを 0（普通にできた）〜10（全くできなかった）で答えます。半分くらいできたときは5。実際に行っていない動作は、できる程度を想像して答えます。左右どちらの手を使ったかは問いません。</p>
+${Q.map(([t,a,b],i)=>`<div class="qdi"><label for="hd2${i}">${i+1}．${t}</label><select id="hd2${i}"><option value="">未回答</option>${Array.from({length:11},(_,k)=>`<option value="${k}">${k===0?'0：'+(a||N):k===10?'10：'+(b||X):k}</option>`).join('')}</select></div>`).join('')}
+<div class="res" id="r"></div><p class="pt">スコア＝20項目の合計 ÷ 2（0〜100点、高いほど障害が大きい）。</p>`},
+ c:()=>{let sum=0,n=0;for(let i=0;i<20;i++){const v=$('hd2'+i).value;if(v!==''){sum+=+v;n++}}
+  $('r').innerHTML=n<20?`<span>あと ${20-n} 項目の回答が必要です（20項目中 ${n} 項目回答）</span>`:`<strong>${(sum/2).toFixed(1)}</strong><span>/ 100点（0＝障害なし、100＝最も重い障害）</span>`}},
+ra2010:{h:()=>`<p class="sub">ACR/EULAR 2010 関節リウマチ分類基準。1関節以上に明らかな滑膜炎（腫脹）があり、他の疾患で説明できない患者に使います。6点以上で関節リウマチと分類します。</p>
+${opt('ra_a',[[0,'大関節1か所'],[1,'大関節2〜10か所'],[2,'小関節1〜3か所（大関節の有無は問わない）'],[3,'小関節4〜10か所（大関節の有無は問わない）'],[5,'10か所を超える（少なくとも1か所は小関節）']],'A．関節病変（腫脹または圧痛のある関節）')}
+${opt('ra_b',[[0,'RF・ACPA ともに陰性'],[2,'RF または ACPA が低値陽性（基準値上限の3倍以下）'],[3,'RF または ACPA が高値陽性（基準値上限の3倍を超える）']],'B．血清学的検査')}
+${opt('ra_c',[[0,'CRP・ESR ともに正常'],[1,'CRP または ESR が異常']],'C．急性期反応物質')}
+${opt('ra_d',[[0,'6週未満'],[1,'6週以上']],'D．症状の持続期間')}
+<div class="res" id="r"></div><p class="pt">大関節：肩・肘・股・膝・足関節。小関節：MCP・PIP・第2〜5 MTP・母指IP・手関節（DIP・第1 CMC・第1 MTP は除く）。典型的な骨びらんがあれば、基準を満たさなくても関節リウマチと分類できます。</p>`,
+ c:()=>{const v=k=>+$(k).value;const t=v('ra_a')+v('ra_b')+v('ra_c')+v('ra_d');$('r').innerHTML=`<strong>${t}</strong><span>/ 10点 ・ ${t>=6?'6点以上：関節リウマチと分類':'6点未満：現時点では基準を満たさない（経過で再評価）'}</span>`}},
+das28:{h:()=>{const J=['肩','肘','手関節','母指 MCP','示指 MCP','中指 MCP','環指 MCP','小指 MCP','母指 IP','示指 PIP','中指 PIP','環指 PIP','小指 PIP','膝'];
+  return `<p class="sub">関節リウマチの疾患活動性（DAS28-ESR・DAS28-CRP・SDAI・CDAI）。28関節の圧痛・腫脹をチェックし、検査値と全般評価を入れます。</p>
+<div class="jt"><table><thead><tr><th rowspan="2">関節</th><th colspan="2">右</th><th colspan="2">左</th></tr><tr><th>圧痛</th><th>腫脹</th><th>圧痛</th><th>腫脹</th></tr></thead><tbody>
+${J.map((t,i)=>`<tr><td>${t}</td>${['rt','rs','lt','ls'].map(k=>`<td><input type="checkbox" class="dj ${k[1]}" id="dj${k}${i}" aria-label="${k[0]==='r'?'右':'左'}${t} ${k[1]==='t'?'圧痛':'腫脹'}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<div class="grid"><div><label for="dE">赤沈 ESR（mm/時）</label><input type="number" id="dE" min="1" step="1" placeholder="未入力"></div>
+<div><label for="dC">CRP（mg/dL）</label><input type="number" id="dC" min="0" step="0.01" placeholder="未入力"></div>
+<div><label for="dP">患者全般評価 VAS（0〜100mm）</label><input type="number" id="dP" min="0" max="100" placeholder="未入力"></div>
+<div><label for="dG">医師全般評価 VAS（0〜100mm）</label><input type="number" id="dG" min="0" max="100" placeholder="未入力"></div></div>
+<div class="res" id="r" style="display:block"></div>
+<p class="pt">DAS28-ESR＝0.56√TJC＋0.28√SJC＋0.70 ln(ESR)＋0.014×患者VAS。DAS28-CRP＝0.56√TJC＋0.28√SJC＋0.36 ln(CRP〔mg/L〕＋1)＋0.014×患者VAS＋0.96（CRP は mg/dL を10倍して計算）。<br>
+DAS28：寛解 &lt;2.6、低 ≦3.2、中 ≦5.1、高 &gt;5.1。SDAI＝TJC＋SJC＋患者VAS/10＋医師VAS/10＋CRP(mg/dL)：寛解 ≦3.3、低 ≦11、中 ≦26、高 &gt;26。CDAI＝SDAI から CRP を除いたもの：寛解 ≦2.8、低 ≦10、中 ≦22、高 &gt;22。</p>`},
+ c:()=>{const T=[...document.querySelectorAll('.dj.t:checked')].length,Sw=[...document.querySelectorAll('.dj.s:checked')].length;const num=k=>{const v=$(k).value;return v===''?null:+v};
+  const E=num('dE'),C=num('dC'),P=num('dP'),G=num('dG');const lv=(x,a,b,c)=>x<a?'寛解':x<=b?'低疾患活動性':x<=c?'中等度疾患活動性':'高疾患活動性';
+  const base=P===null?null:0.56*Math.sqrt(T)+0.28*Math.sqrt(Sw)+0.014*P;
+  const de=base!==null&&E>0?base+0.70*Math.log(E):null,dc=base!==null&&C!==null?base+0.36*Math.log(C*10+1)+0.96:null;
+  const cd=P!==null&&G!==null?T+Sw+P/10+G/10:null,sd=cd!==null&&C!==null?cd+C:null;
+  const row=(n,v,f)=>`<tr><td>${n}</td><td>${v===null?'—':`<b>${v.toFixed(2)}</b>`}</td><td>${v===null?'入力待ち':f(v)}</td></tr>`;
+  $('r').innerHTML=`<table><tr><th>指標</th><th>値</th><th>判定</th></tr>${row('DAS28-ESR',de,v=>lv(v,2.6,3.2,5.1))}${row('DAS28-CRP',dc,v=>lv(v,2.6,3.2,5.1))}${row('SDAI',sd,v=>v<=3.3?'寛解':v<=11?'低疾患活動性':v<=26?'中等度疾患活動性':'高疾患活動性')}${row('CDAI',cd,v=>v<=2.8?'寛解':v<=10?'低疾患活動性':v<=22?'中等度疾患活動性':'高疾患活動性')}</table><span>圧痛関節数 ${T}・腫脹関節数 ${Sw}</span>`}},
 qdash:{h:()=>{const D=['全く困難なし','やや困難','中等度困難','かなり困難','できなかった'],A=x=>['まったくなかった','ややあった','中等度あった','かなりあった',x];
   const Q=[['きつめのまたは新しいビンのフタを開ける',D],['重労働の家事をする（壁ふきや床掃除など）',D],['買い物バックや書類かばんを持ち運ぶ',D],['背中を洗う',D],['食事でナイフを使う',D],['軽いレクリェーションをする（例：トランプ、編み物、碁、将棋など）',D],
    ['腕・肩・手の障害が、家族、友人、隣人、あるいは仲間との正常な社会生活をどの程度妨げましたか',A('極度にあった')],['腕・肩・手の障害によって先週の仕事・日常生活に制限がありましたか',['制限なし','やや制限','中等度制限','かなり制限','極度に制限']],
@@ -1393,6 +1495,9 @@ const SMETA={
  jssf:['足・足関節','足関節・後足部、中足部、母趾、小趾の疾患（骨折後・外反母趾など）','医師評価','日本足の外科学会'],
  mess:['四肢（重度外傷）','重度四肢外傷（mangled extremity）での救肢／切断の検討','医師評価','Johansen ら 1990'],
  locomo:['運動器全般','ロコモティブシンドローム（運動器の衰え）','患者立脚＋身体機能テスト','日本整形外科学会'],
+ das28:['関節リウマチ','関節リウマチの疾患活動性（治療効果判定・Treat to Target）','医師評価＋患者評価＋検査値','EULAR（DAS28）、Smolen ら（SDAI）、Aletaha ら（CDAI）'],
+ ra2010:['関節リウマチ','関節リウマチの分類（早期診断）','医師評価','ACR/EULAR 2010（Aletaha ら）'],
+ hand20:['手・上肢','手・手関節を中心とした上肢の障害全般','患者立脚（自己記入）','日本手外科学会'],
  qdash:['上肢全体（肩・肘・手）','上肢の障害全般（部位・疾患を問わない）','患者立脚（自己記入）','Institute for Work & Health / 日本手外科学会']};
 function scoreInfo(k){const m=SMETA[k];if(!m)return'';return `<div class="sinfo"><span class="sreg">${esc(m[0])}</span><dl><dt>対象</dt><dd>${esc(m[1])}</dd><dt>評価者</dt><dd>${esc(m[2])}</dd><dt>出典</dt><dd>${esc(m[3])}</dd></dl></div>`}
 function showScore(){const k=$('sc').value;$('scoreBox').innerHTML=scoreInfo(k)+S[k].h();S[k].c()}
@@ -1406,6 +1511,8 @@ function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=
     const t=o.textContent,m=t.match(/^\s*([^：:]+)[：:]\s*(.*)$/);
     if(m&&m[2]){b.innerHTML=`<b>${esc(m[1])}</b>${esc(m[2])}`}else b.innerHTML=`<b>${esc(t)}</b>`;
     b.addEventListener('click',()=>{sel.value=(hasEmpty&&sel.value===o.value)?'':o.value;sync();sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))});box.appendChild(b)});
+  const vo=opts.filter(o=>o.value!=='');if(vo.length>=11){box.classList.add('scale');const an=vo.map(o=>(o.textContent.split(/[：:]/)[1]||'').trim());
+    box.querySelectorAll('button').forEach(b=>{b.innerHTML=`<b>${esc(b.dataset.v)}</b>`});const cap=document.createElement('div');cap.className='scale-cap';cap.innerHTML=`<span>${esc(an[0])}</span><span>${esc(an[an.length-1])}</span>`;box.appendChild(cap)}
   const sync=()=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel.value));
   sel.classList.add('seg-src');sel.after(box);sync();sel.addEventListener('change',sync);
   const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Object.defineProperty(sel,'value',{get(){return d.get.call(sel)},set(v){d.set.call(sel,v);sync()},configurable:true})})}
@@ -1414,7 +1521,7 @@ function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=
 function updateBar(){const bar=$('scoreBar');const rs=[...$('scoreBox').querySelectorAll('.res')];const k=$('sc').value;
   const lab={qdash:['機能障害／症状','仕事','スポーツ／芸術'],joa:['結果'],jlbp:['結果']}[k]||[];
   bar.innerHTML=rs.map((r,i)=>{const st=r.querySelector('strong');const sp=[...r.querySelectorAll('span')].map(x=>x.textContent.trim()).filter(Boolean);
-    if(r.querySelector('table')){const rows=[...r.querySelectorAll('tr')].slice(1).map(t=>[...t.children].slice(0,2).map(x=>x.textContent).join(' ')).join(' ／ ');return `<div class="sb"><em>結果</em><i>${esc(rows)}</i></div>`}
+    if(r.querySelector('table')){const rows=[...r.querySelectorAll('tr')].slice(1).map(t=>[...t.children].slice(0,2).map(x=>x.textContent).join(' ')).join(' ／ ');return `<div class="sb"><em>結果</em><i style="white-space:normal">${esc(rows)}</i></div>`}
     const txt=r.textContent.replace(/\s+/g,' ').trim();if(!txt)return'';if(r.querySelectorAll('strong').length>1)return `<div class="sb"><i style="font-size:15px;font-weight:700">${esc(txt)}</i></div>`;
     return `<div class="sb">${rs.length>1&&lab[i]?`<em>${esc(lab[i])}</em>`:''}${st?`<b>${esc(st.textContent)}</b>`:''}<i>${esc(st?sp.join(' '):txt)}</i></div>`}).join('');
   document.documentElement.style.setProperty('--sbh',(bar.offsetHeight+8)+'px')}
