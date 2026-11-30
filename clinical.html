@@ -82,6 +82,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .favchips{display:flex;flex-wrap:wrap;gap:6px}
 .favchips button{min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:13px 'Noto Sans JP',sans-serif;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .favchips button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
+html.embed #scoreBar{display:none!important}html.embed #t-score{padding-bottom:90px!important}
 </style>
 </head>
 <body>
@@ -1523,14 +1524,18 @@ function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=
   sel.classList.add('seg-src');sel.after(box);sync();sel.addEventListener('change',sync);
   const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Object.defineProperty(sel,'value',{get(){return d.get.call(sel)},set(v){d.set.call(sel,v);sync()},configurable:true})})}
 
-/* スコア結果を画面下に常時表示 */
+/* スコア結果を画面下に常時表示（ポータルに埋め込まれているときは親画面の下端に表示） */
+const EMBED=window.parent!==window;if(EMBED)document.documentElement.classList.add('embed');
 function updateBar(){const bar=$('scoreBar');const rs=[...$('scoreBox').querySelectorAll('.res')];const k=$('sc').value;
   const lab={qdash:['機能障害／症状','仕事','スポーツ／芸術'],joa:['結果'],jlbp:['結果']}[k]||[];
   bar.innerHTML=rs.map((r,i)=>{const st=r.querySelector('strong');const sp=[...r.querySelectorAll('span')].map(x=>x.textContent.trim()).filter(Boolean);
     if(r.querySelector('table')){const rows=[...r.querySelectorAll('tr')].slice(1).map(t=>[...t.children].slice(0,2).map(x=>x.textContent).join(' ')).join(' ／ ');return `<div class="sb"><em>結果</em><i style="white-space:normal">${esc(rows)}</i></div>`}
     const txt=r.textContent.replace(/\s+/g,' ').trim();if(!txt)return'';if(r.querySelectorAll('strong').length>1)return `<div class="sb"><i style="font-size:15px;font-weight:700">${esc(txt)}</i></div>`;
     return `<div class="sb">${rs.length>1&&lab[i]?`<em>${esc(lab[i])}</em>`:''}${st?`<b>${esc(st.textContent)}</b>`:''}<i>${esc(st?sp.join(' '):txt)}</i></div>`}).join('');
+  if(EMBED){try{parent.postMessage({type:'ortho-scorebar',html:bar.innerHTML,show:!$('t-score').hidden&&!!bar.innerHTML},'*')}catch(e){}return}
   document.documentElement.style.setProperty('--sbh',(bar.offsetHeight+8)+'px')}
+new MutationObserver(updateBar).observe($('t-score'),{attributes:true,attributeFilter:['hidden']});
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='ortho-scorebar-click'){const r=$('scoreBox').querySelector('.res');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})}});
 $('scoreBar').addEventListener('click',()=>{const r=$('scoreBox').querySelector('.res');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})});
 new MutationObserver(updateBar).observe($('scoreBox'),{childList:true,subtree:true,characterData:true});
 new MutationObserver(()=>segify($('scoreBox'))).observe($('scoreBox'),{childList:true,subtree:true});segify($('scoreBox'));
