@@ -65,6 +65,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 #scoreBox [style*="8.5em"]:has(.seg){grid-template-columns:minmax(0,1fr)!important}
 .qdi{border-bottom:1px solid var(--border);padding:8px 0}.qdi>label{display:block;font-weight:600;margin-bottom:2px}.qdh{margin:18px 0 4px;padding:5px 10px;border-radius:7px;background:var(--accent-bg);font-size:15px}
 .sinfo{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--accent-bg)}.sreg{flex:none;padding:4px 10px;border-radius:999px;background:var(--accent);color:light-dark(#fff,#0B1220);font-weight:700;font-size:14px}.sinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:13px}.sinfo dt{color:var(--mute)}.sinfo dd{margin:0}
+#scoreBar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;gap:2px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--accent);color:light-dark(#fff,#0B1220);box-shadow:0 -2px 10px rgba(0,0,0,.18);cursor:pointer}
+#scoreBar:empty{display:none}
+#scoreBar .sb{display:flex;align-items:baseline;gap:8px;min-width:0}
+#scoreBar .sb b{font-size:24px;font-variant-numeric:tabular-nums;flex:none}
+#scoreBar .sb i{font-style:normal;font-size:12px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#scoreBar .sb em{font-style:normal;font-size:12px;font-weight:700;flex:none;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
+#t-score:not([hidden]){padding-bottom:var(--sbh,0px)}
 </style>
 </head>
 <body>
@@ -103,6 +110,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 </optgroup>
 </select></div>
 <div class="card" id="scoreBox"></div>
+<div id="scoreBar" role="status" aria-live="polite"></div>
 </section>
 
 <section id="t-xr" hidden>
@@ -1270,6 +1278,17 @@ function segify(root){root.querySelectorAll('select:not(.seg-src)').forEach(sel=
   const sync=()=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===sel.value));
   sel.classList.add('seg-src');sel.after(box);sync();sel.addEventListener('change',sync);
   const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Object.defineProperty(sel,'value',{get(){return d.get.call(sel)},set(v){d.set.call(sel,v);sync()},configurable:true})})}
+
+/* スコア結果を画面下に常時表示 */
+function updateBar(){const bar=$('scoreBar');const rs=[...$('scoreBox').querySelectorAll('.res')];const k=$('sc').value;
+  const lab={qdash:['機能障害／症状','仕事','スポーツ／芸術'],joa:['結果'],jlbp:['結果']}[k]||[];
+  bar.innerHTML=rs.map((r,i)=>{const st=r.querySelector('strong');const sp=[...r.querySelectorAll('span')].map(x=>x.textContent.trim()).filter(Boolean);
+    if(r.querySelector('table')){const rows=[...r.querySelectorAll('tr')].slice(1).map(t=>[...t.children].slice(0,2).map(x=>x.textContent).join(' ')).join(' ／ ');return `<div class="sb"><em>結果</em><i>${esc(rows)}</i></div>`}
+    const txt=r.textContent.replace(/\s+/g,' ').trim();if(!txt)return'';if(r.querySelectorAll('strong').length>1)return `<div class="sb"><i style="font-size:15px;font-weight:700">${esc(txt)}</i></div>`;
+    return `<div class="sb">${rs.length>1&&lab[i]?`<em>${esc(lab[i])}</em>`:''}${st?`<b>${esc(st.textContent)}</b>`:''}<i>${esc(st?sp.join(' '):txt)}</i></div>`}).join('');
+  document.documentElement.style.setProperty('--sbh',(bar.offsetHeight+8)+'px')}
+$('scoreBar').addEventListener('click',()=>{const r=$('scoreBox').querySelector('.res');if(r)r.scrollIntoView({behavior:'smooth',block:'center'})});
+new MutationObserver(updateBar).observe($('scoreBox'),{childList:true,subtree:true,characterData:true});
 new MutationObserver(()=>segify($('scoreBox'))).observe($('scoreBox'),{childList:true,subtree:true});segify($('scoreBox'));
 
 const recalc=e=>{if(e&&e.target&&!e.target.isConnected)return;try{S[$('sc').value].c()}catch(err){}};$('scoreBox').addEventListener('input',recalc);$('scoreBox').addEventListener('change',recalc);
