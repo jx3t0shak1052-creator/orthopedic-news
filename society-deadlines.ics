@@ -1,0 +1,240 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ortho Digest//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:整形外科 学会の締切
+X-WR-CALDESC:演題登録・参加登録の開始日と締切（締切の7
+ 日前・1日前に通知）
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:jks4-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260421
+DTEND;VALUE=DATE:20260422
+SUMMARY:[演題登録 開始] 膝関節学会
+DESCRIPTION:第4回 日本膝関節学会学術集会\n演題登録 開始
+ ：2026-04-21\n学会：2026-12-04〜2026-12-05\n参加登録：11/4〜12/
+ 5\n演題登録：4/21〜6/2\nhttps://site2.convention.co.jp/jks2026/
+URL:https://site2.convention.co.jp/jks2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jks4-abs-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260602
+DTEND;VALUE=DATE:20260603
+SUMMARY:[演題登録 締切] 膝関節学会
+DESCRIPTION:第4回 日本膝関節学会学術集会\n演題登録 締切
+ ：2026-06-02\n学会：2026-12-04〜2026-12-05\n参加登録：11/4〜12/
+ 5\n演題登録：4/21〜6/2\nhttps://site2.convention.co.jp/jks2026/
+URL:https://site2.convention.co.jp/jks2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:膝関節学会 演題登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:膝関節学会 演題登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jks4-reg-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261104
+DTEND;VALUE=DATE:20261105
+SUMMARY:[参加登録 開始] 膝関節学会
+DESCRIPTION:第4回 日本膝関節学会学術集会\n参加登録 開始
+ ：2026-11-04\n学会：2026-12-04〜2026-12-05\n参加登録：11/4〜12/
+ 5\n演題登録：4/21〜6/2\nhttps://site2.convention.co.jp/jks2026/
+URL:https://site2.convention.co.jp/jks2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jks4-reg-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:[参加登録 締切] 膝関節学会
+DESCRIPTION:第4回 日本膝関節学会学術集会\n参加登録 締切
+ ：2026-12-05\n学会：2026-12-04〜2026-12-05\n参加登録：11/4〜12/
+ 5\n演題登録：4/21〜6/2\nhttps://site2.convention.co.jp/jks2026/
+URL:https://site2.convention.co.jp/jks2026/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:膝関節学会 参加登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:膝関節学会 参加登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jsra57-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260901
+DTEND;VALUE=DATE:20260902
+SUMMARY:[演題登録 開始] 人工関節学会
+DESCRIPTION:第57回 日本人工関節学会\n演題登録 開始：2026-0
+ 9-01\n学会：2027-02-18〜2027-02-19\n参加登録：未発表\n演題
+ 登録：9/1〜10/12\nhttps://site2.convention.co.jp/jsra2027/
+URL:https://site2.convention.co.jp/jsra2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jsra57-abs-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261012
+DTEND;VALUE=DATE:20261013
+SUMMARY:[演題登録 締切] 人工関節学会
+DESCRIPTION:第57回 日本人工関節学会\n演題登録 締切：2026-1
+ 0-12\n学会：2027-02-18〜2027-02-19\n参加登録：未発表\n演題
+ 登録：9/1〜10/12\nhttps://site2.convention.co.jp/jsra2027/
+URL:https://site2.convention.co.jp/jsra2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:人工関節学会 演題登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:人工関節学会 演題登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jssh70-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260916
+DTEND;VALUE=DATE:20260917
+SUMMARY:[演題登録 開始] 手外科学会
+DESCRIPTION:第70回 日本手外科学会学術集会\n演題登録 開始
+ ：2026-09-16\n学会：2027-04-22〜2027-04-23\n参加登録：未発表\
+ n演題登録：9/16〜10/29\nhttps://site.convention.co.jp/70jssh/
+URL:https://site.convention.co.jp/70jssh/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jssh70-abs-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261029
+DTEND;VALUE=DATE:20261030
+SUMMARY:[演題登録 締切] 手外科学会
+DESCRIPTION:第70回 日本手外科学会学術集会\n演題登録 締切
+ ：2026-10-29\n学会：2027-04-22〜2027-04-23\n参加登録：未発表\
+ n演題登録：9/16〜10/29\nhttps://site.convention.co.jp/70jssh/
+URL:https://site.convention.co.jp/70jssh/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手外科学会 演題登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:手外科学会 演題登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jcr71-abs-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261030
+DTEND;VALUE=DATE:20261031
+SUMMARY:[演題登録 締切] リウマチ学会
+DESCRIPTION:第71回 日本リウマチ学会総会・学術集会\n演題
+ 登録 締切：2026-10-30\n学会：2027-04-26〜2027-04-28\n参加登録
+ ：未発表\n演題登録：〜10/30\nhttps://www.jcr2027.com/
+URL:https://www.jcr2027.com/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:リウマチ学会 演題登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:リウマチ学会 演題登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:joa100-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260710
+DTEND;VALUE=DATE:20260711
+SUMMARY:[演題登録 開始] 日整会学術総会
+DESCRIPTION:第100回 日本整形外科学会学術総会\n演題登録 
+ 開始：2026-07-10\n学会：2027-05-13〜2027-05-16\n参加登録：未
+ 発表\n演題登録：7/10〜9/10\nhttps://www.congre.co.jp/joa2027/
+URL:https://www.congre.co.jp/joa2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:joa100-abs-end@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20260910
+DTEND;VALUE=DATE:20260911
+SUMMARY:[演題登録 締切] 日整会学術総会
+DESCRIPTION:第100回 日本整形外科学会学術総会\n演題登録 
+ 締切：2026-09-10\n学会：2027-05-13〜2027-05-16\n参加登録：未
+ 発表\n演題登録：7/10〜9/10\nhttps://www.congre.co.jp/joa2027/
+URL:https://www.congre.co.jp/joa2027/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:日整会学術総会 演題登録 締切まで7日
+TRIGGER:-P7D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:日整会学術総会 演題登録 締切まで1日
+TRIGGER:-P1D
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:jsoa27-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261111
+DTEND;VALUE=DATE:20261112
+SUMMARY:[演題登録 開始] スポーツ整形外科学会
+DESCRIPTION:2027 日本スポーツ整形外科学会（JSOA2027）\n演題
+ 登録 開始：2026-11-11\n学会：2027-06-17〜2027-06-18\n参加登録
+ ：未発表\n演題登録：11/11〜\nhttps://www.congre.co.jp/jsoa2027/
+URL:https://www.congre.co.jp/jsoa2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tumor60-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261001
+DTEND;VALUE=DATE:20261002
+SUMMARY:[演題登録 開始] 骨・軟部腫瘍学術集会
+DESCRIPTION:第60回 日本整形外科学会 骨・軟部腫瘍学術集
+ 会\n演題登録 開始：2026-10-01\n学会：2027-07-15〜2027-07-16\n
+ 参加登録：未発表\n演題登録：10/1〜\nhttps://www.joa.or.jp/
+URL:https://www.joa.or.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kiso42-abs-start@ortho-digest-reminder
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:[演題登録 開始] 基礎学術集会
+DESCRIPTION:第42回 日本整形外科学会 基礎学術集会\n演題登
+ 録 開始：2026-12-01\n学会：2027-10-21〜2027-10-22\n参加登録：
+ 未発表\n演題登録：12/1〜\nhttps://www.joa.or.jp/
+URL:https://www.joa.or.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

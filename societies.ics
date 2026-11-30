@@ -1,0 +1,255 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Ortho Digest//JA
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:整形外科 学会カレンダー
+X-WR-CALDESC:主要な整形外科関連学会の会期（Ortho Digest）
+X-WR-TIMEZONE:Asia/Tokyo
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:jks4@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261206
+SUMMARY:第4回 日本膝関節学会学術集会
+LOCATION:TAKANAWA GATEWAY Convention Center（東京都港区）
+DESCRIPTION:会場：TAKANAWA GATEWAY Convention Center（東京都港区
+ ）\n参加登録：11/4〜12/5\n演題登録：4/21〜6/2\n会長：石
+ 島 旨章（順天堂大学）\n参加登録は2026年11月4日12:00〜12
+ 月5日16:30（オンライン・カード決済のみ）。\nhttps://site
+ 2.convention.co.jp/jks2026/
+URL:https://site2.convention.co.jp/jks2026/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jsra57@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270220
+SUMMARY:第57回 日本人工関節学会
+LOCATION:福岡国際会議場・福岡サンパレス・福岡国際セン
+ ター（福岡県福岡市博多区）
+DESCRIPTION:会場：福岡国際会議場・福岡サンパレス・福岡
+ 国際センター（福岡県福岡市博多区）\n参加登録：未発
+ 表\n演題登録：9/1〜10/12\n会長：中島 康晴（九州大学）\
+ nテーマ：Joint Effort —共創する人工関節の未来—\n参加
+ 登録ページは未公開。第56回は2026年1月14日に受付を開
+ 始しており、12月〜1月頃の公開が見込まれます。\nhttps:
+ //site2.convention.co.jp/jsra2027/
+URL:https://site2.convention.co.jp/jsra2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:chubu148@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270411
+SUMMARY:第148回 中部日本整形外科災害外科学会・学術集会
+LOCATION:倉敷市芸文館・倉敷アイビースクエア（岡山県倉
+ 敷市）
+DESCRIPTION:会場：倉敷市芸文館・倉敷アイビースクエア（
+ 岡山県倉敷市）\n参加登録：未発表\n会長：三谷 茂（川
+ 崎医科大学）\nhttps://www.kwcs.jp/148chubu/index.html
+URL:https://www.kwcs.jp/148chubu/index.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jssr56@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270418
+SUMMARY:第56回 日本脊椎脊髄病学会学術集会
+LOCATION:国立京都国際会館（京都府京都市左京区）
+DESCRIPTION:会場：国立京都国際会館（京都府京都市左京区
+ ）\n参加登録：未発表\n会長：川口 善治（富山大学）／
+ 長谷川 和宏\n参加登録ページは「準備中」。一般演題
+ の登録状況は公式サイト参照。\nhttps://jssr2027.org/
+URL:https://jssr2027.org/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jssh70@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270424
+SUMMARY:第70回 日本手外科学会学術集会
+LOCATION:コングレコンベンションセンター・ナレッジキャ
+ ピタル（大阪府大阪市北区）
+DESCRIPTION:会場：コングレコンベンションセンター・ナレ
+ ッジキャピタル（大阪府大阪市北区）\n参加登録：未発
+ 表\n演題登録：9/16〜10/29\n会長：村瀬 剛（ベルランド総
+ 合病院）\n参加登録ページは公開準備中。旧回は1月下
+ 旬〜2月に受付開始。\nhttps://site.convention.co.jp/70jssh/
+URL:https://site.convention.co.jp/70jssh/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jcr71@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270429
+SUMMARY:第71回 日本リウマチ学会総会・学術集会
+LOCATION:パシフィコ横浜 会議センター・展示ホール（神
+ 奈川県横浜市西区）
+DESCRIPTION:会場：パシフィコ横浜 会議センター・展示ホ
+ ール（神奈川県横浜市西区）\n参加登録：未発表\n演題
+ 登録：〜10/30\n会長：高柳 広（東京大学）\nテーマ：Beyo
+ nd Treatment —基礎と臨床の融合—\nhttps://www.jcr2027.com/
+URL:https://www.jcr2027.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:joa100@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270517
+SUMMARY:第100回 日本整形外科学会学術総会
+LOCATION:パシフィコ横浜（会議センター・展示ホール・ア
+ ネックス）（神奈川県横浜市西区）
+DESCRIPTION:会場：パシフィコ横浜（会議センター・展示ホ
+ ール・アネックス）（神奈川県横浜市西区）\n参加登録
+ ：未発表\n演題登録：7/10〜9/10\n会長：松田 秀一（京都
+ 大学）\nテーマ：The Best is yet to come. — 未来へ挑む —\n5
+ 月12日（水）午後に創立100年記念式典を開催（日整会会
+ 員限定・事前申込制）。\nhttps://www.congre.co.jp/joa2027/
+URL:https://www.congre.co.jp/joa2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jsoa27@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270617
+DTEND;VALUE=DATE:20270619
+SUMMARY:2027 日本スポーツ整形外科学会（JSOA2027）
+LOCATION:札幌コンベンションセンター（北海道札幌市白石
+ 区）
+DESCRIPTION:会場：札幌コンベンションセンター（北海道札
+ 幌市白石区）\n参加登録：未発表\n演題登録：11/11〜\n会
+ 長：佐藤 和毅（慶應義塾大学）\n一般演題募集を2026年1
+ 1月11日に開始。\nhttps://www.congre.co.jp/jsoa2027/
+URL:https://www.congre.co.jp/jsoa2027/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jsjd55@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270702
+DTEND;VALUE=DATE:20270704
+SUMMARY:第55回 日本関節病学会
+LOCATION:倉敷市芸文館（岡山県倉敷市）
+DESCRIPTION:会場：倉敷市芸文館（岡山県倉敷市）\n参加登
+ 録：未発表\nhttps://jsjd.info/
+URL:https://jsjd.info/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:tumor60@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270715
+DTEND;VALUE=DATE:20270717
+SUMMARY:第60回 日本整形外科学会 骨・軟部腫瘍学術集会
+LOCATION:札幌コンベンションセンター（北海道札幌市白石
+ 区）
+DESCRIPTION:会場：札幌コンベンションセンター（北海道札
+ 幌市白石区）\n参加登録：未発表\n演題登録：10/1〜\n会
+ 長：平賀 博明（北海道がんセンター）\nhttps://www.joa.or.j
+ p/
+URL:https://www.joa.or.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jota53@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270829
+SUMMARY:第53回 日本整形外傷学会学術集会
+LOCATION:福岡国際会議場・マリンメッセ福岡（福岡県福岡
+ 市博多区）
+DESCRIPTION:会場：福岡国際会議場・マリンメッセ福岡（福
+ 岡県福岡市博多区）\n参加登録：未発表\n旧称：日本骨
+ 折治療学会。\nhttps://www.jota2027.jp/
+URL:https://www.jota2027.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jos29@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270920
+SUMMARY:第29回 日本骨粗鬆症学会
+LOCATION:福岡市（会場調整中）（福岡県福岡市）
+DESCRIPTION:会場：福岡市（会場調整中）（福岡県福岡市）
+ \n参加登録：未発表\n会場は発表され次第更新されます
+ 。\nhttps://www.josteo.com/
+URL:https://www.josteo.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:hip54@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271017
+SUMMARY:第54回 日本股関節学会学術集会
+LOCATION:ヒルトン福岡シーホーク（福岡県福岡市中央区）
+DESCRIPTION:会場：ヒルトン福岡シーホーク（福岡県福岡市
+ 中央区）\n参加登録：未発表\n会長：山本 卓明（福岡大
+ 学）\nテーマ：継承と発展\nhttps://www.congre.co.jp/hip54/
+URL:https://www.congre.co.jp/hip54/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:kiso42@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271023
+SUMMARY:第42回 日本整形外科学会 基礎学術集会
+LOCATION:国立京都国際会館（京都府京都市左京区）
+DESCRIPTION:会場：国立京都国際会館（京都府京都市左京区
+ ）\n参加登録：未発表\n演題登録：12/1〜\n会長：今井 晋
+ 二（滋賀医科大学）\nhttps://www.joa.or.jp/
+URL:https://www.joa.or.jp/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jss54@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271031
+SUMMARY:第54回 日本肩関節学会学術集会
+LOCATION:広島国際会議場（広島県広島市中区）
+DESCRIPTION:会場：広島国際会議場（広島県広島市中区）\n
+ 参加登録：未発表\n会長：菊川 和彦（マツダ病院）\n第
+ 24回 日本肩の運動機能研究会を併催。\nhttps://www.j-shoulde
+ r-s.jp/meeting/
+URL:https://www.j-shoulder-s.jp/meeting/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jssf52@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271031
+SUMMARY:第52回 日本足の外科学会学術集会
+LOCATION:なら100年会館・ホテル日航奈良（奈良県奈良市）
+DESCRIPTION:会場：なら100年会館・ホテル日航奈良（奈良県
+ 奈良市）\n参加登録：未発表\n会長：佐本 憲宏（国保中
+ 央病院）\nhttps://www.jssf.jp/medical/academic.html
+URL:https://www.jssf.jp/medical/academic.html
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:jks5@ortho-digest
+DTSTAMP:20260101T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271205
+SUMMARY:第5回 日本膝関節学会学術集会
+LOCATION:パシフィコ横浜ノース（神奈川県横浜市西区）
+DESCRIPTION:会場：パシフィコ横浜ノース（神奈川県横浜市
+ 西区）\n参加登録：未発表\n会長：斎藤 充（東京慈恵会
+ 医科大学）\nhttps://www.knees.or.jp/academic/
+URL:https://www.knees.or.jp/academic/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
