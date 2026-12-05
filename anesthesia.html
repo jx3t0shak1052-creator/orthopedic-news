@@ -1194,13 +1194,15 @@ MASUI.DRUGS = [
       var cMg = concMgPerMl(c);
       if (mode.kind === 'infusion' && isFinite(r.value) && r.value > 0) {
         /* 持続投与は「分あたり」も併記すると滴定しやすい */
-        r.alt = r.value / 60;
-        r.altUnit = 'mg/分';
+        /* 紺色の枠にはシリンジポンプに設定する流量（mL/時）を出す。分あたりの量は説明行に併記 */
+        var perMin = r.value / 60;
         r.detail = M.BASIS[bk].short + ' ' + fmt1(bw) + ' kg × ' + fmt(dose) + ' ' + mode.unit
           + ' = ' + fmt(r.value) + ' ' + mode.out
-          + '（' + fmt(r.alt) + ' mg/分）';
+          + '（' + fmt(perMin) + ' mg/分）';
         if (cMg > 0) {
-          r.detail += ' ／ ' + (mode.concLabel || '') + ' → ' + fmt1(r.value / cMg) + ' mL/時';
+          r.alt = r.value / cMg;
+          r.altUnit = 'mL/時';
+          r.detail += ' ／ ' + (mode.concLabel || '') + ' → ' + fmt1(r.alt) + ' mL/時';
         }
       } else if (cMg > 0 && r.value > 0) {
         r.alt = isUg(mode.unit) ? (r.value / (cMg * 1000)) : (r.value / cMg);
@@ -1315,7 +1317,7 @@ MASUI.DRUGS = [
     var altHTML = '';
     if (r.altUnit && isFinite(r.alt)) {
       altHTML = '<div class="result-alt"><span class="v">' + fmt1(r.alt) + '</span>'
-        + '<span class="u">mL</span></div>';
+        + '<span class="u">' + esc(r.altUnit) + '</span></div>';
     }
     var resClass = (mode.kind === 'gamma' || mode.kind === 'infusion') ? 'result inf' : 'result';
     var resultHTML = '<div class="' + resClass + '">'
