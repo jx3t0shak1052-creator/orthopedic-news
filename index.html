@@ -358,6 +358,17 @@
     #frameScoreBar .sb i{font-style:normal;font-size:12px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
     #frameScoreBar .sb em{font-style:normal;font-size:12px;font-weight:700;flex:none;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
     body.has-fsb{padding-bottom:var(--fsbh,0px)}
+    .gs-overlay{display:none;position:fixed;inset:0;z-index:400;background:var(--bg);flex-direction:column}
+    .gs-overlay.open{display:flex}
+    .gs-head{display:flex;gap:8px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px 10px;border-bottom:.5px solid var(--border);background:var(--surface)}
+    .gs-head input{flex:1;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text);font-family:inherit}
+    .gs-head button{border:0;background:none;color:var(--accent);font-size:15px;font-weight:700;cursor:pointer;padding:8px;font-family:inherit}
+    .gs-body{flex:1;overflow-y:auto;padding:8px 12px calc(20px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
+    .gs-group{margin:14px 0 4px;font-size:12px;font-weight:700;color:var(--text-muted)}
+    .gs-item{display:block;width:100%;text-align:left;padding:11px 12px;margin:4px 0;border-radius:10px;border:.5px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:inherit}
+    .gs-item b{display:block;font-size:14px}.gs-item small{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.5}
+    .gs-item mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
+    .gs-hint{font-size:12.5px;color:var(--text-muted);line-height:1.8;padding:10px 2px}
     .tool-open{text-align:right;font-size:12px;margin-top:6px}.tool-open a{color:var(--accent)}
     .rehab-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;margin-top:.5rem}
     .rehab-card h2{font-size:17px;margin-bottom:.4rem}.rehab-card p{margin:.5rem 0;color:var(--text-secondary)}
@@ -396,6 +407,9 @@
     </div>
     <div class="header-right">
       <span class="update-badge" id="updateBadge"></span>
+      <button class="icon-btn" onclick="openSearch()" title="全ツールを検索" aria-label="全ツールを検索">
+        <i class="ti ti-search" aria-hidden="true"></i>
+      </button>
       <button class="icon-btn" onclick="openSettings()" title="設定" aria-label="設定">
         <i class="ti ti-settings" aria-hidden="true"></i>
       </button>
@@ -438,6 +452,10 @@
   <div id="content"></div>
 </main>
 
+<div class="gs-overlay" id="gsOverlay" role="dialog" aria-modal="true" aria-label="全ツールを検索">
+  <div class="gs-head"><i class="ti ti-search" aria-hidden="true" style="color:var(--text-muted)"></i><input type="search" id="gsInput" placeholder="例：橈骨、Garden、リリカ、K046、プラビックス" aria-label="検索語" autocomplete="off"><button type="button" onclick="closeSearch()">閉じる</button></div>
+  <div class="gs-body" id="gsBody"></div>
+</div>
 <div class="fab-wrap">
   <button class="round-btn" onclick="openTheme()" title="テーマ変更" aria-label="テーマ変更">
     <i class="ti ti-palette" aria-hidden="true"></i>
@@ -1384,7 +1402,7 @@ function syncFrameTheme(){
 }
 
 /* ──── 組み込みツール（算定計算・臨床ツール・全身麻酔） ──── */
-const TOOLS_VER="20261130c";
+const TOOLS_VER="20261209a";
 const FRAME_TOOLS={santei:{src:"santei.html",title:"手術料 算定計算"},tools:{src:"clinical.html",title:"整形外科 臨床ツール"},anes:{src:"anesthesia.html",title:"全身麻酔 投与量・管理ツール"},rehab:{src:"rehab.html",title:"術後リハ プロトコル帳"}};
 const REHAB_URL="https://claude.ai/artifact/Q6bYCZGMBCntJAyKDEW9MR";
 
@@ -1400,12 +1418,53 @@ const REHAB_URL="https://claude.ai/artifact/Q6bYCZGMBCntJAyKDEW9MR";
   bar.addEventListener("click",()=>{const f=document.querySelector(".tool-frame iframe");if(f)f.contentWindow.postMessage({type:"ortho-scorebar-click"},"*")});
   new MutationObserver(()=>{if(!document.querySelector(".tool-frame iframe"))hide()}).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+/* ──── 全ツール横断検索 ──── */
+let pendingFrameHash="",gsIndex=null,gsLoading=null;
+const gsNorm=s=>String(s||"").normalize("NFKC").toLowerCase().replace(/[ァ-ン]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function gsLoad(){
+  if(gsIndex) return Promise.resolve(gsIndex);
+  if(gsLoading) return gsLoading;
+  gsLoading=Promise.all([fetch("data/search-index.json?v="+TOOLS_VER).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})),kjLoad().catch(()=>{})]).then(([si])=>{
+    const items=[...(si.items||[])];
+    const cat=kjState.catalog;
+    if(cat&&cat.rows) cat.rows.forEach(r=>items.push({type:"手術・処置コード",tool:"kj",name:r[0]+" "+r[1],sub:(cat.groups[r[2]]||"")+(r[4]&&r[4].length?"・"+r[4].map(x=>x[1]).slice(0,3).join("／"):""),key:r[0],text:r[0]+r[1]+(r[3]||"")}));
+    (typeof SOCIETIES!=="undefined"?SOCIETIES:[]).forEach(e=>items.push({type:"学会カレンダー",tool:"societies",name:e.ed+" "+e.name,sub:e.start+"〜"+e.end+"・"+e.city,key:e.id,text:e.name+e.short+e.city+e.venue}));
+    gsIndex=items.map(x=>Object.assign(x,{_n:gsNorm(x.name),_t:gsNorm(x.name+" "+x.sub+" "+x.text)}));return gsIndex;});
+  return gsLoading;
+}
+function openSearch(){document.getElementById("gsOverlay").classList.add("open");const i=document.getElementById("gsInput");i.value="";gsRender();setTimeout(()=>i.focus(),50);gsLoad().then(gsRender);}
+function closeSearch(){document.getElementById("gsOverlay").classList.remove("open");}
+function gsMark(s,terms){let h=String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));terms.forEach(t=>{if(!t)return;const re=new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","ig");h=h.replace(re,"<mark>$1</mark>");});return h;}
+function gsRender(){
+  const body=document.getElementById("gsBody");const q=document.getElementById("gsInput").value.trim();
+  if(!q){body.innerHTML=`<p class="gs-hint">骨折分類・スコア計算・周術期の薬剤（局所麻酔薬の極量、抗血栓薬の休薬、予防的抗菌薬、腎機能と用量）・全身麻酔の薬剤・手術／処置コード・学会をまとめて検索します。<br>例：「橈骨」「Garden」「ASIA」「リリカ」「エリキュース」「K046」「肩関節学会」</p>`;return;}
+  if(!gsIndex){body.innerHTML='<p class="gs-hint">読み込み中…</p>';return;}
+  const terms=gsNorm(q).split(/\s+/).filter(Boolean);
+  const hits=gsIndex.filter(x=>terms.every(t=>x._t.includes(t))).map(x=>({x,s:(x._n.startsWith(terms[0])?3:x._n.includes(terms[0])?2:1)}));
+  const order=["骨折分類","スコア計算","周術期・薬剤","X線計測","全身麻酔","手術・処置コード","学会カレンダー"];
+  const groups=order.map(g=>[g,hits.filter(h=>h.x.type===g).sort((a,b)=>b.s-a.s)]).filter(([,a])=>a.length);
+  if(!groups.length){body.innerHTML=`<p class="gs-hint">「${gsMark(q,[])}」に一致する項目はありません。別の言い方（例：部位名・薬剤の商品名・Kコード）で試してください。</p>`;return;}
+  const rawTerms=q.split(/\s+/).filter(Boolean);
+  body.innerHTML=groups.map(([g,a])=>`<div class="gs-group">${g}（${a.length}件${a.length>12?"・上位12件":""}）</div>`+a.slice(0,12).map(h=>`<button type="button" class="gs-item" data-tool="${h.x.tool}" data-key="${h.x.key}"><b>${gsMark(h.x.name,rawTerms)}</b>${h.x.sub?`<small>${gsMark(h.x.sub,rawTerms)}</small>`:""}</button>`).join("")).join("");
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  const inp=document.getElementById("gsInput");inp.addEventListener("input",gsRender);
+  inp.addEventListener("keydown",e=>{if(e.key==="Escape")closeSearch();if(e.key==="Enter"){const b=document.querySelector("#gsBody .gs-item");if(b)b.click();}});
+  document.getElementById("gsBody").addEventListener("click",e=>{const b=e.target.closest(".gs-item");if(!b)return;closeSearch();gsOpen(b.dataset.tool,b.dataset.key);});
+});
+async function gsOpen(tool,key){
+  if(tool==="tools"){pendingFrameHash=key;await setMode("tools");return;}
+  if(tool==="anes"){await setMode("anes");return;}
+  if(tool==="kj"){kjState.query=key;kjState.group="all";await setMode("kj");const q=document.getElementById("kjQuery");if(q){q.value=key;q.oninput&&q.oninput();}return;}
+  if(tool==="societies"){await setMode("societies");setTimeout(()=>{const el=document.getElementById("soc-"+key);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.style.outline="2px solid var(--accent)";setTimeout(()=>el.style.outline="",2500);}},150);}
+}
 function renderFrameTool(mode){
   document.getElementById("countLabel").textContent="";document.getElementById("subLabel").textContent="";
   const t=FRAME_TOOLS[mode];const content=document.getElementById("content");
-  if(content.dataset.frame===mode) return;
+  if(content.dataset.frame===mode){if(pendingFrameHash){const f=content.querySelector(".tool-frame iframe");try{f.contentWindow.location.hash=pendingFrameHash;}catch(e){f.src=t.src+"?v="+TOOLS_VER+"#"+pendingFrameHash;}}pendingFrameHash="";return;}
   content.dataset.frame=mode;
-  content.innerHTML=`<section class="tool-frame">${toolBar(t.title)}<iframe src="${t.src}?v=${TOOLS_VER}" title="${t.title}" onload="syncFrameTheme()"></iframe><p class="tool-open"><a href="${t.src}" target="_blank" rel="noopener">新しいタブで開く</a></p></section>`;
+  content.innerHTML=`<section class="tool-frame">${toolBar(t.title)}<iframe src="${t.src}?v=${TOOLS_VER}${pendingFrameHash?"#"+pendingFrameHash:""}" title="${t.title}" onload="syncFrameTheme()"></iframe><p class="tool-open"><a href="${t.src}" target="_blank" rel="noopener">新しいタブで開く</a></p></section>`;pendingFrameHash="";
 }
 function renderRehab(){
   document.getElementById("countLabel").textContent="";document.getElementById("subLabel").textContent="";
@@ -1930,7 +1989,7 @@ function socListHTML(evs){
     groups[k].forEach(e=>{
       const st = socRegState(e);
       const cur = socStat(e.id);
-      html += `<article class="soc-card">
+      html += `<article class="soc-card" id="soc-${e.id}">
         <div class="soc-head" onclick="openSociety('${e.id}')">
           <div class="soc-row">
             <div class="badges">
