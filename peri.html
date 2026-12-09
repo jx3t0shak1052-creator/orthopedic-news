@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周術期・薬剤</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F0F4F8,#0F172A);--surface:light-dark(#fff,#1E293B);--border:light-dark(#E2E8F0,#334155);--ink:light-dark(#0F172A,#F1F5F9);--mute:light-dark(#475569,#94A3B8);--accent:light-dark(#1D4ED8,#93C5FD);--accent-bg:light-dark(#EFF6FF,#1E3A8A)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Noto Sans JP',system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:20px;margin:0 0 10px}h2{font-size:16px;margin:0 0 8px}h3{font-size:15px;margin:14px 0 6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.tabs button{flex:none;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:500 14px 'Noto Sans JP',sans-serif;padding:0 16px;min-height:40px;cursor:pointer;border:1px solid var(--border)}
+.tabs button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+input[type=search],input[type=number],select{width:100%;font:16px 'Noto Sans JP',sans-serif;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);min-height:44px}
+label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px;font-weight:500}
+.chk{display:flex;gap:8px;align-items:flex-start;color:var(--ink);font-size:14px;margin:6px 0}.chk input{width:20px;height:20px;flex:none;margin-top:2px}
+details.cl{border-top:1px solid var(--border);padding:10px 0}details.cl:first-child{border-top:0}
+details.cl>summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:32px}
+details.cl>summary small{color:var(--mute);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}th{color:var(--mute);font-weight:500;font-size:13px}
+td:first-child{white-space:nowrap;font-weight:700;width:4.5em}
+.pt{font-size:13px;color:var(--mute);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.res{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px;border-radius:10px;background:var(--accent-bg)}
+.res strong{font-size:clamp(26px,7vw,36px);color:var(--accent);font-variant-numeric:tabular-nums}
+.res span{font-size:14px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:9px;padding:0 14px;min-height:42px;font:14px 'Noto Sans JP',sans-serif;cursor:pointer}
+.btn.pri{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:700}
+.btn[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.stage{position:relative;background:#111;border-radius:10px;overflow:hidden;touch-action:none;min-height:220px;display:flex;align-items:center;justify-content:center;color:#94A3B8;font-size:14px;text-align:center}
+.stage canvas{display:block;width:100%;height:auto;cursor:crosshair}
+.out{font-size:15px;margin-top:10px}.out b{font-size:22px;color:var(--accent)}
+.qd{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 10px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:13px 'Noto Sans JP',sans-serif;padding:0 12px;min-height:36px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.fx-bone{display:flex;align-items:baseline;gap:8px;margin:22px 0 6px;padding:7px 12px;border-radius:8px;font-size:16px;background:var(--accent);color:light-dark(#fff,#0B1220)}
+h3.fx-bone>small{color:inherit!important;opacity:.85;font-weight:400;font-size:12px}
+.fx-bone+.pt{margin:0 0 6px 4px}
+details.cl{margin-left:10px;padding:10px 0 10px 12px;border-left:3px solid var(--border)}
+details.cl[open]{border-left-color:var(--accent)}
+details.cl>summary span::before{content:'▸ ';color:var(--accent)}
+details.cl[open]>summary span::before{content:'▾ '}.fx-bone:first-child{margin-top:0}.fx-bone small{color:var(--mute);font-weight:400;font-size:12px}
+.fx-panels{display:flex;gap:8px;overflow-x:auto;padding:8px 0 4px;scroll-snap-type:x mandatory}
+.fx-panels figure{flex:none;margin:0;width:128px;background:#fbfaf7;border:1px solid #e5e1d8;border-radius:10px;padding:4px;scroll-snap-align:start}
+.fx-panels canvas{display:block;margin:0 auto}
+.fx-panels figcaption{font-size:12px;color:#37474F;text-align:center;line-height:1.35;padding:2px 2px 4px}
+.fx-tree{margin:8px 0 0;padding-left:1.1em;font-size:14px}.fx-tree li{margin:3px 0}.fx-tree.sub{margin-top:2px;font-size:13px}
+.fx-d{display:block;color:var(--mute);font-size:13px}
+.fx-notes{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--accent-bg);font-size:13px}.fx-notes ul{margin:4px 0 0;padding-left:1.1em}
+[hidden]{display:none!important}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.seg button{flex:1 1 auto;min-width:44px;min-height:40px;padding:6px 10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font:14px 'Noto Sans JP',sans-serif;line-height:1.25;text-align:left;cursor:pointer}
+.seg button b{font-size:16px;margin-right:4px}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
+.seg-src{display:none!important}
+#scoreBox [style*="8.5em"]:has(.seg){grid-template-columns:minmax(0,1fr)!important}
+.qdi{border-bottom:1px solid var(--border);padding:8px 0}.qdi>label{display:block;font-weight:600;margin-bottom:2px}.qdh{margin:18px 0 4px;padding:5px 10px;border-radius:7px;background:var(--accent-bg);font-size:15px}
+.sinfo{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--accent-bg)}.sreg{flex:none;padding:4px 10px;border-radius:999px;background:var(--accent);color:light-dark(#fff,#0B1220);font-weight:700;font-size:14px}.sinfo dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:13px}.sinfo dt{color:var(--mute)}.sinfo dd{margin:0}
+#scoreBar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;flex-direction:column;gap:2px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--accent);color:light-dark(#fff,#0B1220);box-shadow:0 -2px 10px rgba(0,0,0,.18);cursor:pointer}
+#scoreBar:empty{display:none}
+#scoreBar .sb{display:flex;align-items:baseline;gap:8px;min-width:0}
+#scoreBar .sb b{font-size:24px;font-variant-numeric:tabular-nums;flex:none}
+#scoreBar .sb i{font-style:normal;font-size:12px;opacity:.9;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#scoreBar .sb em{font-style:normal;font-size:12px;font-weight:700;flex:none;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.22)}
+#t-score:not([hidden]){padding-bottom:var(--sbh,0px)}
+.seg.scale{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px}
+.seg.scale button{min-width:0;padding:6px 0;text-align:center}.seg.scale button b{margin:0;font-size:15px}
+.seg.scale .scale-cap{grid-column:1/-1;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.jt{overflow-x:auto;margin:6px 0 10px}.jt table{border-collapse:collapse;width:100%;font-size:14px}.jt th,.jt td{border-bottom:1px solid var(--border);padding:4px 6px;text-align:center}.jt td:first-child{text-align:left;white-space:nowrap}.jt input{width:24px;height:24px;margin:0;accent-color:var(--accent)}
+.favrow{display:flex;justify-content:flex-end;margin-top:8px}
+.favbtn{min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:14px 'Noto Sans JP',sans-serif;cursor:pointer}
+.favbtn[aria-pressed=true]{background:#FFF4CC;border-color:#E0B100;color:#7A5A00}
+.favchips{display:flex;flex-wrap:wrap;gap:6px}
+.favchips button{min-height:36px;padding:4px 12px;border:1px solid var(--border);border-radius:999px;background:var(--bg);color:var(--ink);font:13px 'Noto Sans JP',sans-serif;cursor:pointer;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favchips button[aria-current=true]{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0B1220)}
+html.embed #scoreBar{display:none!important}html.embed #t-score{padding-bottom:90px!important}
+#periHead .pp-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+#periHead .pp-out div{background:var(--accent-bg);border-radius:8px;padding:6px 10px;display:flex;flex-direction:column}
+#periHead .pp-out span{font-size:12px;color:var(--mute)}#periHead .pp-out b{font-size:16px}
+#periNav{margin:4px 0 10px}#periNav button{min-height:40px}
+.tbl{overflow-x:auto;margin:6px 0 10px}.tbl table{border-collapse:collapse;width:100%;font-size:13.5px}
+.tbl th,.tbl td{border-bottom:1px solid var(--border);padding:7px 6px;text-align:left;vertical-align:top}.tbl th{background:var(--accent-bg);font-size:12.5px;white-space:nowrap}
+.tbl td small{display:block;color:var(--mute);font-size:11.5px;margin-top:2px}
+#rdT tr.rd-ng td:last-child{color:#B71C1C;font-weight:700}#rdT tr.rd-cau td:last-child{color:#8A5A00;font-weight:600}
+@media (prefers-color-scheme:dark){#rdT tr.rd-ng td:last-child{color:#FF8A80}#rdT tr.rd-cau td:last-child{color:#FFD180}}
+.mixrow{display:grid;grid-template-columns:2fr 1fr 1fr;gap:6px;margin:6px 0;align-items:center}.mixrow span{grid-column:1/-1;font-size:13px;color:var(--mute)}
+#periBody input[type=search]{width:100%;margin:4px 0 6px}
+details.dc{margin:12px 0;padding:8px 12px;border:1px solid var(--border);border-radius:10px}details.dc summary{cursor:pointer;font-weight:700}
+.note-list{margin:8px 0 0;padding-left:1.2em;font-size:13.5px;line-height:1.7}
+.asia table{font-size:13px}.asia th,.asia td{padding:2px 3px;text-align:center}.asia td.na{background:var(--surface)}.asia td.km{font-size:11px;color:var(--mute);text-align:left;white-space:nowrap}
+.ac{min-width:34px;min-height:32px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--ink);font:700 14px 'Noto Sans JP',sans-serif;cursor:pointer}
+.ac[data-low]{background:#FFE0B2;color:#7A3E00;border-color:#FB8C00}.ac[data-zero]{background:#FFCDD2;color:#8E0000;border-color:#E53935}
+.asia-tools{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.asia-tools .tb{min-height:36px;padding:4px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+@media (max-width:640px){#periBody .tbl table,#periBody .tbl tbody,#periBody .tbl tr,#periBody .tbl td{display:block;width:100%}
+#periBody .tbl thead{display:none}#periBody .tbl tr{border:1px solid var(--border);border-radius:10px;margin:8px 0;padding:6px 10px;background:var(--surface)}
+#periBody .tbl td{border:0;padding:3px 0;white-space:normal;overflow-wrap:anywhere}#periBody .tbl td small{white-space:normal}#periBody .tbl td:first-child{font-weight:700;font-size:14.5px}
+#periBody .tbl td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-size:11.5px;color:var(--mute);font-weight:400}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>周術期・薬剤</h1>
+<div class="tabs" id="periNav" role="toolbar" aria-label="項目"></div>
+<section id="t-peri">
+<div class="card" id="periPt"><p class="sub" style="margin-top:0">患者情報（このページの計算すべてに使います。この端末にだけ保存）</p>
+<div class="grid"><div><label for="pAge">年齢</label><input type="number" id="pAge" min="0" max="120" placeholder="歳"></div>
+<div><label for="pSex">性別</label><select id="pSex"><option value="m">男性</option><option value="f">女性</option></select></div>
+<div><label for="pHt">身長（cm）</label><input type="number" id="pHt" min="0" step="0.1" placeholder="cm"></div>
+<div><label for="pWt">体重（kg）</label><input type="number" id="pWt" min="0" step="0.1" placeholder="kg"></div>
+<div><label for="pCr">血清クレアチニン（mg/dL）</label><input type="number" id="pCr" min="0" step="0.01" placeholder="mg/dL"></div></div>
+<div id="periHead"></div></div>
+
+<div class="card" id="periBody"></div>
+<p class="pt">薬剤の情報は添付文書・ガイドラインの要約です。投与前に最新の添付文書と施設の基準を確認してください。</p>
+</section>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fxN=s=>String(s).normalize('NFKC').toLowerCase();
+
+/* ==================== 周術期・薬剤タブ ==================== */
+const PERI={sec:'la'};
+const pv=id=>{const e=$(id);return e?e.value:''};
+const pn=id=>{const v=parseFloat(pv(id));return isFinite(v)?v:NaN};
+const f1=x=>isFinite(x)?(Math.round(x*10)/10).toLocaleString('ja-JP'):'—';
+const f0=x=>isFinite(x)?Math.round(x).toLocaleString('ja-JP'):'—';
+function periPatient(){/* 共通の患者情報 */
+  const age=pn('pAge'),sex=pv('pSex'),ht=pn('pHt'),wt=pn('pWt'),cr=pn('pCr');
+  const ibw=isFinite(ht)?(sex==='f'?45.5:50)+0.91*(ht-152.4):NaN;
+  const ccr=isFinite(age)&&isFinite(wt)&&cr>0?((140-age)*wt/(72*cr))*(sex==='f'?0.85:1):NaN;
+  const egfr=isFinite(age)&&cr>0?194*Math.pow(cr,-1.094)*Math.pow(age,-0.287)*(sex==='f'?0.739:1):NaN;
+  const bsa=isFinite(ht)&&isFinite(wt)?Math.pow(wt,0.425)*Math.pow(ht,0.725)*0.007184:NaN;
+  return {age,sex,ht,wt,cr,ibw,ccr,egfr,egfrInd:isFinite(egfr)&&isFinite(bsa)?egfr*bsa/1.73:NaN,bsa,bmi:isFinite(ht)&&isFinite(wt)?wt/Math.pow(ht/100,2):NaN}}
+function periHeadHTML(){const P=periPatient();
+  return `<div class="pp-out">${[['CCr（Cockcroft-Gault）',f1(P.ccr)+' mL/分'],['eGFR（日本人式）',f1(P.egfr)+' mL/分/1.73m²'],['個別eGFR（体表面積補正なし）',f1(P.egfrInd)+' mL/分'],['理想体重',f1(P.ibw)+' kg'],['BMI',f1(P.bmi)]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`}
+
+/* ---------- 1. 局所麻酔薬の極量 ---------- */
+const LA=[
+ {id:'lido',name:'リドカイン（キシロカイン）',perKg:4.5,cap:200,conc:[0.5,1,2],note:'添付文書の基準最高用量は1回200mg（エピネフリン添加製剤は500mg）'},
+ {id:'lidoE',name:'リドカイン＋エピネフリン（キシロカイン E）',perKg:7,cap:500,conc:[0.5,1,2],note:'エピネフリン添加。指趾・陰茎など終末動脈の部位には使わない'},
+ {id:'mepi',name:'メピバカイン（カルボカイン）',perKg:5,cap:500,conc:[0.5,1,2],note:'添付文書の基準最高用量は1回500mg'},
+ {id:'ropi',name:'ロピバカイン（アナペイン）',perKg:3,cap:300,conc:[0.2,0.375,0.5,0.75],note:'伝達麻酔の添付文書上の上限は1回300mg'},
+ {id:'levo',name:'レボブピバカイン（ポプスカイン）',perKg:2.5,cap:150,conc:[0.25,0.375,0.5,0.75],note:'伝達麻酔の添付文書上の上限は1回150mg'}];
+function laMax(d,w){return Math.min(d.perKg*w,d.cap)}
+function periLA(){const P=periPatient();const useIbw=$('laIbw')&&$('laIbw').checked&&isFinite(P.ibw);const w=useIbw?Math.min(P.wt,P.ibw):P.wt;
+  const rows=LA.map(d=>{const mx=laMax(d,w);return `<tr><td>${esc(d.name)}<small>${esc(d.note)}</small></td><td>${d.perKg} mg/kg<br><small>上限 ${d.cap} mg</small></td><td><b>${isFinite(mx)?f0(mx)+' mg':'—'}</b></td><td>${d.conc.map(c=>`${c}%：<b>${isFinite(mx)?f1(mx/(c*10)):'—'}</b> mL`).join('<br>')}</td></tr>`}).join('');
+  return `<p class="sub">体重から、局所麻酔薬1回あたりの最大量（極量）を計算します。<b>${useIbw?'理想体重と実体重の少ないほう':'実体重'} ${f1(w)} kg</b> で計算中。</p>
+<label class="chk"><input type="checkbox" id="laIbw"${useIbw?' checked':''}> 肥満のため理想体重で計算する（身長が必要）</label>
+<div class="tbl"><table><thead><tr><th>薬剤</th><th>目安</th><th>最大量</th><th>濃度別の最大 mL</th></tr></thead><tbody>${rows}</tbody></table></div>
+<h4 class="qdh">併用するときの合計（極量に対する割合）</h4><p class="sub">2剤を混ぜるときは、それぞれの「最大量に対する割合」を足して100%を超えないようにします。</p>
+<div id="laMix">${[0,1,2].map(i=>`<div class="mixrow"><select id="lmD${i}"><option value="">（薬剤を選ぶ）</option>${LA.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select><input type="number" id="lmC${i}" min="0" step="any" placeholder="濃度 %"><input type="number" id="lmV${i}" min="0" step="any" placeholder="量 mL"><span id="lmR${i}"></span></div>`).join('')}</div>
+<div class="res" id="laMixRes"></div>
+<details class="dc"><summary>局所麻酔薬中毒（LAST）の対応</summary><ul class="note-list">
+<li>症状：口周囲のしびれ・金属味・耳鳴り → 興奮・痙攣 → 意識消失・不整脈・循環虚脱。注入はいつでも中止できるよう少量ずつ吸引確認しながら行う。</li>
+<li>まず：注入中止、人を呼ぶ、気道確保と100%酸素。痙攣にはベンゾジアゼピン（プロポフォールは循環抑制のため少量に限る）。</li>
+<li><b>20%脂肪乳剤</b>（${isFinite(P.wt)?`体重 ${f1(P.wt)} kg：`:''}${isFinite(P.wt)?(P.wt>70?'<b>100 mL</b> を2〜3分でボーラス → <b>200〜250 mL</b> を15〜20分で持続':`<b>${f0(1.5*P.wt)} mL</b>（1.5 mL/kg）を2〜3分でボーラス → <b>${f1(0.25*P.wt)} mL/分</b>（0.25 mL/kg/分）で持続`):'70kg超は100 mLボーラス後200〜250 mLを15〜20分、70kg以下は1.5 mL/kgボーラス後0.25 mL/kg/分'}）。循環が戻らなければボーラスを1〜2回追加し、持続を倍量に。総量の上限は約12 mL/kg${isFinite(P.wt)?`（${f0(12*P.wt)} mL）`:''}。</li>
+<li>心停止時の蘇生：アドレナリンは1回1 μg/kg以下の少量に。バソプレシン、Ca拮抗薬、β遮断薬、他の局所麻酔薬（リドカインなど）は避ける。人工心肺の準備も検討。</li></ul></details>
+<p class="pt">高齢者、心・肝・腎機能低下、妊婦では減量します。血流の多い部位（肋間・仙骨・頸部など）は血中濃度が上がりやすく注意。数値は添付文書と一般的な目安（ASRA ほか）の要約で、施設の基準を優先してください。</p>`}
+function periLAcalc(){let tot=0,any=false;const P=periPatient();const useIbw=$('laIbw').checked&&isFinite(P.ibw);const w=useIbw?Math.min(P.wt,P.ibw):P.wt;
+  for(let i=0;i<3;i++){const d=LA.find(x=>x.id===pv('lmD'+i)),c=pn('lmC'+i),v=pn('lmV'+i);const out=$('lmR'+i);
+    if(!d||!isFinite(c)||!isFinite(v)||!isFinite(w)){out.textContent='';continue}any=true;const mg=c*10*v,pct=mg/laMax(d,w)*100;tot+=pct;out.innerHTML=`${f1(mg)} mg・<b>${f0(pct)}%</b>`}
+  $('laMixRes').innerHTML=!any?'<span>薬剤・濃度・量を入れると合計を計算します</span>':`<strong>${f0(tot)}%</strong><span>極量に対する合計 ${tot>100?'・<b style="color:var(--danger,#c62828)">100%を超えています</b>':tot>80?'・上限に近い':''}</span>`}
+
+/* ---------- 2. 抗血栓薬の休薬 ---------- */
+const AT=[
+ ['抗血小板薬','アスピリン（バイアスピリン、バファリン81）','7日','7日（単独なら継続可とする指針もある）','止血を確認後、翌日から','冠動脈ステント後・二次予防では中止しないことも多い。必ず処方医と相談'],
+ ['抗血小板薬','クロピドグレル（プラビックス）','5〜7日','7日','止血確認後、翌日から','ステント留置後の2剤併用期間中は中止の可否を循環器医と相談'],
+ ['抗血小板薬','プラスグレル（エフィエント）','7〜10日','7〜10日','止血確認後、翌日から',''],
+ ['抗血小板薬','チカグレロル（ブリリンタ）','5日','5〜7日','止血確認後、翌日から',''],
+ ['抗血小板薬','チクロピジン（パナルジン）','10〜14日','10日','止血確認後、翌日から',''],
+ ['抗血小板薬','シロスタゾール（プレタール）','2〜3日','2日','止血確認後、翌日から',''],
+ ['抗血小板薬','サルポグレラート（アンプラーグ）','1〜2日','1日','止血確認後、翌日から',''],
+ ['抗血小板薬','ジピリダモール（ペルサンチン）','1〜2日','2日','止血確認後、翌日から',''],
+ ['抗血小板薬','イコサペント酸エチル（エパデール）','7〜10日','7日','止血確認後、翌日から',''],
+ ['抗血小板薬','ベラプロスト（ドルナー、プロサイリン）','1日','1日','止血確認後、翌日から',''],
+ ['抗血小板薬','リマプロスト（オパルモン、プロレナール）','1日','1日','止血確認後、翌日から','脊柱管狭窄症で処方されていることが多く、見落としに注意'],
+ ['抗凝固薬','ワルファリン（ワーファリン）','3〜5日（PT-INR 1.5未満を確認）','5日かつ PT-INR 正常化','止血確認後、当日夜〜翌日から（効果が出るまで数日）','機械弁・発症早期の血栓症など血栓リスクが高ければヘパリン置換'],
+ ['抗凝固薬','未分画ヘパリン 静注（治療量）','4〜6時間（APTT 確認）','4〜6時間（APTT 確認）','止血確認後',''],
+ ['抗凝固薬','未分画ヘパリン 皮下注（予防量）','—','4〜6時間','カテーテル抜去後 1時間以上あけて',''],
+ ['抗凝固薬','エノキサパリン（クレキサン）予防量','12時間','12時間','術後 12時間以降。カテーテル抜去後 4時間以上あけて','治療量では24時間']];
+function doacHours(drug,ccr){/* 出血リスクの高い手術、区域麻酔前 */
+  if(drug==='dabi'){if(!isFinite(ccr))return null;if(ccr<30)return ['使用禁忌（CCr 30未満）','—'];if(ccr>=80)return ['48時間以上（2日）','72時間'];if(ccr>=50)return ['72時間以上（3日）','96時間'];return ['96時間以上（4日）','120時間']}
+  if(!isFinite(ccr))return null;if(ccr<15)return ['使用禁忌（CCr 15未満）','—'];return ['48時間以上（2日）','72時間']}
+function periAT(){const P=periPatient();
+  const D=[['dabi','ダビガトラン（プラザキサ）'],['riva','リバーロキサバン（イグザレルト）'],['apix','アピキサバン（エリキュース）'],['edox','エドキサバン（リクシアナ）']];
+  const doac=D.map(([k,n])=>{const h=doacHours(k,P.ccr);return `<tr><td>${n}</td><td>${h?h[0]:'CCr を入力'}</td><td>${h?h[1]:'—'}</td><td>出血リスクの高い手術は 48〜72時間後（低リスクは24時間後）。カテーテル抜去後 6時間以上あけて</td></tr>`}).join('');
+  const grp=g=>AT.filter(r=>r[0]===g).map(r=>`<tr><td>${esc(r[1])}${r[5]?`<small>${esc(r[5])}</small>`:''}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
+  const head='<thead><tr><th>薬剤</th><th>術前の休薬（出血リスクの高い手術）</th><th>脊髄くも膜下・硬膜外・深部ブロック前</th><th>術後の再開</th></tr></thead>';
+  return `<p class="sub">整形外科の手術前に確認する抗血栓薬の休薬期間の目安です。<b>中止してよいかは処方医（循環器・脳神経など）と相談</b>し、施設の基準を優先してください。</p>
+<input type="search" id="atQ" placeholder="薬剤名で絞り込み（例：プラビックス、エリキュース）" aria-label="薬剤名で絞り込み">
+<h4 class="qdh">直接経口抗凝固薬（DOAC）・CCr ${isFinite(P.ccr)?f1(P.ccr)+' mL/分 で表示':'未入力（上の患者情報に入力）'}</h4>
+<div class="tbl"><table id="atDoac">${head}<tbody>${doac}</tbody></table></div>
+<h4 class="qdh">抗凝固薬</h4><div class="tbl"><table class="atT">${head}<tbody>${grp('抗凝固薬')}</tbody></table></div>
+<h4 class="qdh">抗血小板薬・血管拡張薬</h4><div class="tbl"><table class="atT">${head}<tbody>${grp('抗血小板薬')}</tbody></table></div>
+<p class="pt">脊髄幹麻酔・深部ブロックの欄は、ASRA ガイドライン（2018）と日本の「抗血栓療法中の区域麻酔・神経ブロックガイドライン」の考え方に沿った目安です。DOAC の術前休薬は EHRA（2021）の出血リスクの高い手術の基準。浅い末梢神経ブロックは継続下でも可能な場合があります。</p>`}
+
+/* ---------- 3. 予防的抗菌薬 ---------- */
+function periABX(){const P=periPatient();const w=P.wt;
+  const cez=!isFinite(w)?null:w>=120?3:w>=80?2:1;const vcm=isFinite(w)?Math.round(15*w/50)*50:NaN;
+  const dur=pn('abxDur');const redose=(intv)=>{if(!isFinite(dur)||dur<=0)return '';const t=[];for(let h=intv;h<dur;h+=intv)t.push(h+'時間後');return t.length?`手術 ${dur} 時間 → 執刀から <b>${t.join('、')}</b> に再投与`:'この手術時間では再投与は不要'};
+  const allergy=pv('abxAl')==='1',mrsa=pv('abxMr')==='1',renal=isFinite(P.ccr)&&P.ccr<50;
+  return `<p class="sub">清潔手術（骨接合・人工関節・脊椎など）の術後感染予防と、開放骨折の抗菌薬です。</p>
+<div class="grid"><div><label for="abxDur">予定手術時間（時間）</label><input type="number" id="abxDur" min="0" step="0.5" value="${isFinite(dur)?dur:''}" placeholder="例：3"></div>
+<div><label for="abxAl">βラクタム系アレルギー（重いもの）</label><select id="abxAl"><option value="0"${!allergy?' selected':''}>なし</option><option value="1"${allergy?' selected':''}>あり</option></select></div>
+<div><label for="abxMr">MRSA 保菌・既往</label><select id="abxMr"><option value="0"${!mrsa?' selected':''}>なし</option><option value="1"${mrsa?' selected':''}>あり</option></select></div></div>
+<div class="res" style="display:block">${allergy?`<strong>クリンダマイシン 600 mg</strong><span>（体重が多ければ 900 mg）執刀前60分以内に点滴。再投与は6時間ごと。${redose(6)}</span><br><span>または <b>バンコマイシン ${isFinite(vcm)?vcm+' mg':'15 mg/kg'}</b>（15 mg/kg）を執刀120分前から60分以上かけて点滴。</span>`
+ :`<strong>セファゾリン ${cez?cez+' g':'（体重を入力）'}</strong><span>（80kg未満 1g・80kg以上 2g・120kg以上 3g）執刀前60分以内に静注。再投与は3〜4時間ごと${renal?'（CCr 50未満のため間隔を延ばすことを検討）':''}。${redose(4)}</span>`}
+${mrsa&&!allergy?`<br><span>MRSA 保菌のため <b>バンコマイシン ${isFinite(vcm)?vcm+' mg':'15 mg/kg'}</b> を追加（執刀120分前から60分以上かけて）。</span>`:''}
+<br><span>投与期間：術後24時間以内（人工関節など一部は48時間まで）。長く続けても感染予防効果は上がらない。</span></div>
+<h4 class="qdh">開放骨折（Gustilo 分類別）</h4>
+<div class="tbl"><table><thead><tr><th>型</th><th>抗菌薬</th><th>期間</th></tr></thead><tbody>
+<tr><td>I・II</td><td>セファゾリン（上と同じ量を8時間ごと）</td><td>創閉鎖後24時間まで</td></tr>
+<tr><td>III</td><td>セファゾリン ＋ ゲンタマイシン ${isFinite(w)?`<b>${f0(5*w)} mg</b>`:''}（5 mg/kg を1日1回。腎機能に注意し血中濃度を測る）</td><td>受傷後72時間まで、または軟部組織の被覆後24時間まで</td></tr>
+<tr><td>土壌・糞便汚染、農作業</td><td>上記に嫌気性菌（クロストリジウム）対策としてペニシリン系（アンピシリンなど）を追加</td><td>同上</td></tr></tbody></table></div>
+<p class="pt">開放骨折では受傷後できるだけ早く（1時間以内を目標、遅くとも3時間以内）投与を始めます。破傷風の予防接種歴も確認。<br>出典：日本化学療法学会・日本外科感染症学会「術後感染予防抗菌薬適正使用のための実践ガイドライン」、ASHP/IDSA/SIS/SHEA（2013）、EAST 開放骨折ガイドライン（2011）。施設の基準を優先してください。</p>`}
+
+/* ---------- 4. 腎機能と用量調整 ---------- */
+const RD=[
+ ['鎮痛薬','NSAIDs（ロキソプロフェン、ジクロフェナク、セレコキシブなど）',c=>c<30?['重篤な腎障害では禁忌','ng']:c<60?['短期間・最小量で。脱水・ACE阻害薬/ARB・利尿薬併用で腎障害が悪化しやすい','cau']:['通常量','ok']],
+ ['鎮痛薬','アセトアミノフェン',c=>c<10?['減量は通常不要だが、投与間隔の延長を検討','cau']:['通常量（減量はふつう不要）','ok']],
+ ['鎮痛薬','トラマドール（トラマール）',c=>c<30?['投与間隔を12時間以上・1日200mgまで。配合錠（トラムセット）は添付文書を確認','cau']:['通常量','ok']],
+ ['神経障害性疼痛','プレガバリン（リリカ）',c=>c>=60?['1日150〜600mg（分2）','ok']:c>=30?['1日75〜300mg（分2または分3）','cau']:c>=15?['1日25〜150mg（分1または分2）','cau']:['1日25〜75mg（分1）','ng']],
+ ['神経障害性疼痛','ミロガバリン（タリージェ）',c=>c>=60?['1回5mg 1日2回から開始、1回15mg 1日2回まで','ok']:c>=30?['1回2.5mg 1日2回から開始、1回5〜7.5mg 1日2回','cau']:['1回2.5mg 1日1回から開始、1回5〜7.5mg 1日1回','ng']],
+ ['抗菌薬','セファゾリン（治療量）',c=>c>=55?['通常量','ok']:c>=35?['通常量を8時間ごと','cau']:c>10?['半量を12時間ごと','cau']:['半量を18〜24時間ごと','ng']],
+ ['抗菌薬','バンコマイシン・ゲンタマイシン',c=>c<60?['腎機能に合わせて減量し、血中濃度（TDM）で調整','cau']:['TDM で調整','ok']],
+ ['骨粗鬆症','アレンドロン酸（フォサマック、ボナロン）',c=>c<35?['推奨されない','ng']:['通常量','ok']],
+ ['骨粗鬆症','リセドロン酸（アクトネル、ベネット）',c=>c<30?['禁忌（高度な腎障害）','ng']:['通常量','ok']],
+ ['骨粗鬆症','ゾレドロン酸（リクラスト）',c=>c<35?['禁忌','ng']:['通常量（投与前に腎機能を確認し、十分に水分補給）','ok']],
+ ['骨粗鬆症','デノスマブ（プラリア）',c=>c<30?['減量不要だが低Ca血症のリスクが高い。Ca・ビタミンD を補充し血清Ca を測定','cau']:['通常量（Ca・ビタミンD 補充）','ok']],
+ ['骨粗鬆症','活性型ビタミンD（エルデカルシトール、アルファカルシドール）',c=>c<60?['高Ca血症・腎機能悪化に注意し、血清Ca・Cr を定期的に測定','cau']:['通常量','ok']],
+ ['リウマチ','メトトレキサート',c=>c<30?['禁忌','ng']:c<60?['減量して慎重に（葉酸併用）','cau']:['通常量','ok']],
+ ['抗凝固薬','ダビガトラン（プラザキサ）',c=>c<30?['禁忌','ng']:c<50?['減量（1回110mg 1日2回）を考慮','cau']:['通常量','ok']],
+ ['抗凝固薬','リバーロキサバン（イグザレルト）',c=>c<15?['禁忌','ng']:c<50?['10mg 1日1回（心房細動）','cau']:['15mg 1日1回（心房細動）','ok']],
+ ['抗凝固薬','アピキサバン（エリキュース）',c=>c<15?['禁忌','ng']:['年齢80歳以上・体重60kg以下・Cr 1.5以上のうち2つ以上で減量（心房細動）','ok']],
+ ['抗凝固薬','エドキサバン（リクシアナ）',c=>c<15?['禁忌','ng']:c<50?['30mg 1日1回','cau']:['60mg 1日1回（体重60kg以下は30mg）','ok']]];
+function periRenal(){const P=periPatient();const c=P.ccr;
+  const rows=RD.map(([g,n,f])=>{const r=isFinite(c)?f(c):['CCr を入力','na'];return `<tr class="rd-${r[1]}"><td><small>${g}</small>${esc(n)}</td><td>${esc(r[0])}</td></tr>`}).join('');
+  return `<p class="sub">上の患者情報から腎機能を計算し、整形外科でよく使う薬の用量の目安を表示します（CCr ${isFinite(c)?f1(c)+' mL/分':'未入力'}）。</p>
+<input type="search" id="rdQ" placeholder="薬剤名で絞り込み" aria-label="薬剤名で絞り込み">
+<div class="tbl"><table id="rdT"><thead><tr><th>薬剤</th><th>腎機能に応じた目安</th></tr></thead><tbody>${rows}</tbody></table></div>
+<p class="pt">薬の用量調整は Cockcroft-Gault 式の CCr（実体重）で判断するものが多く、日本人の eGFR は体表面積補正（mL/分/1.73m²）です。体格の小さい高齢者では個別 eGFR（補正なし）も参考にします。Cr が低い（筋肉量が少ない）高齢者では腎機能を過大評価しやすい点に注意。<br>主な添付文書・ガイドラインの要約です。実際の投与は最新の添付文書で確認してください。</p>`}
+
+/* ---------- 共通 ---------- */
+const PERI_SECS=[['la','局所麻酔薬の極量'],['at','抗血栓薬の休薬'],['abx','予防的抗菌薬'],['renal','腎機能と用量']];
+function periRender(){const b=$('periBody');const fn={la:periLA,at:periAT,abx:periABX,renal:periRenal}[PERI.sec];
+  $('periNav').innerHTML=PERI_SECS.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===PERI.sec}">${n}</button>`).join('');
+  $('periHead').innerHTML=periHeadHTML();b.innerHTML=fn();
+  if(PERI.sec==='la')periLAcalc();periFilter()}
+function periLabel(){document.querySelectorAll('#periBody .tbl table').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(x=>x.textContent);t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{if(hs[i])td.dataset.label=hs[i]}))})}
+function periFilter(){periLabel();for(const [qid,sel] of [['atQ','.atT tbody tr, #atDoac tbody tr'],['rdQ','#rdT tbody tr']]){const q=$(qid);if(!q)continue;const t=fxN(q.value.trim());document.querySelectorAll(sel).forEach(tr=>tr.hidden=!!t&&!fxN(tr.textContent).includes(t))}}
+$('periNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PERI.sec=b.dataset.k;periRender()});
+$('periPt').addEventListener('input',()=>{try{localStorage.setItem('ortho-peri-pt',JSON.stringify(['pAge','pSex','pHt','pWt','pCr'].map(pv)))}catch(e){}
+  const keep=document.activeElement&&document.activeElement.id;$('periHead').innerHTML=periHeadHTML();
+  /* 入力中のセクション本文を再計算（入力欄のフォーカスは患者情報側なので本文は作り直してよい） */
+  const st=[...$('periBody').querySelectorAll('input,select')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]);$('periBody').innerHTML={la:periLA,at:periAT,abx:periABX,renal:periRenal}[PERI.sec]();
+  st.forEach(([id,v])=>{const x=$(id);if(!x)return;if(x.type==='checkbox')x.checked=v;else x.value=v});if(PERI.sec==='la')periLAcalc();periFilter()});
+$('periBody').addEventListener('input',e=>{const id=e.target.id;if(/^(atQ|rdQ)$/.test(id))return periFilter();
+  if(/^(lm[DCV]\d)$/.test(id))return periLAcalc();
+  if(id==='laIbw'||/^abx/.test(id)){const st=[...$('periBody').querySelectorAll('input,select')].map(x=>[x.id,x.type==='checkbox'?x.checked:x.value]);periRender();st.forEach(([i,v])=>{const x=$(i);if(!x)return;if(x.type==='checkbox')x.checked=v;else x.value=v});if(PERI.sec==='la')periLAcalc();periFilter();const f=$(id);if(f&&f.type!=='checkbox'&&f.tagName!=='SELECT'){f.focus();try{f.setSelectionRange(f.value.length,f.value.length)}catch(err){}}}});
+$('periBody').addEventListener('change',e=>{if(e.target.tagName==='SELECT'&&/^abx/.test(e.target.id))$('periBody').dispatchEvent(new Event('input'))});
+try{const v=JSON.parse(localStorage.getItem('ortho-peri-pt')||'null');if(Array.isArray(v))['pAge','pSex','pHt','pWt','pCr'].forEach((k,i)=>{if(v[i]!=null&&v[i]!=='')$(k).value=v[i]})}catch(e){}
+periRender();
+
+function route(){const h=decodeURIComponent(location.hash.slice(1));const [k,v]=h.split('=');if((k==='peri'||PERI_SECS.some(x=>x[0]===k))){PERI.sec=k==='peri'?v:k;if(!PERI_SECS.some(x=>x[0]===PERI.sec))PERI.sec='la';periRender();window.scrollTo(0,0)}}
+window.addEventListener('hashchange',route);route();
+window.periSearchIndex=()=>PERI_SECS.map(([k,n])=>({type:'周術期・薬剤',name:n,sub:{la:'リドカイン・ロピバカインなどの最大量、LAST 対応',at:'抗血小板薬・抗凝固薬・DOAC の休薬と再開',abx:'セファゾリン・開放骨折の抗菌薬',renal:'CCr・eGFR と薬の用量調整'}[k],key:'peri='+k,text:n+({la:'局所麻酔 キシロカイン リドカイン メピバカイン カルボカイン ロピバカイン アナペイン レボブピバカイン ポプスカイン 極量 中毒 LAST 脂肪乳剤',at:AT.map(r=>r[1]).join(' ')+' DOAC プラザキサ イグザレルト エリキュース リクシアナ 休薬',abx:'セファゾリン CEZ クリンダマイシン バンコマイシン ゲンタマイシン 開放骨折 Gustilo 予防投与 抗菌薬',renal:'腎機能 クレアチニン CCr eGFR '+RD.map(r=>r[1]).join(' ')}[k])}));
+}
+</script>
+</body>
+</html>

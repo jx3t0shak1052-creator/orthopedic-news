@@ -431,6 +431,7 @@
     <button class="mode-btn" id="btnKj" onclick="setMode('kj')" aria-pressed="false">手術・処置コード</button>
     <button class="mode-btn" id="btnSantei" onclick="setMode('santei')" aria-pressed="false"><i class="ti ti-calculator" aria-hidden="true"></i>算定計算</button>
     <button class="mode-btn" id="btnTools" onclick="setMode('tools')" aria-pressed="false"><i class="ti ti-bone" aria-hidden="true"></i>臨床ツール</button>
+    <button class="mode-btn" id="btnPeri" onclick="setMode('peri')" aria-pressed="false"><i class="ti ti-pill" aria-hidden="true"></i>周術期・薬剤</button>
     <button class="mode-btn" id="btnRehab" onclick="setMode('rehab')" aria-pressed="false"><i class="ti ti-walk" aria-hidden="true"></i>術後リハ</button>
     <button class="mode-btn" id="btnAnes" onclick="setMode('anes')" aria-pressed="false"><i class="ti ti-vaccine" aria-hidden="true"></i>全身麻酔</button>
   </div>
@@ -1360,7 +1361,7 @@ async function setMode(mode){
   const kjTab=document.getElementById("btnKj");
   kjTab.classList.toggle("active",mode==="kj");
   kjTab.setAttribute("aria-pressed",String(mode==="kj"));
-  [["btnSantei","santei"],["btnTools","tools"],["btnRehab","rehab"],["btnAnes","anes"]].forEach(([id,m])=>{const b=document.getElementById(id);if(b){b.classList.toggle("active",mode===m);b.setAttribute("aria-pressed",String(mode===m));}});
+  [["btnSantei","santei"],["btnTools","tools"],["btnPeri","peri"],["btnRehab","rehab"],["btnAnes","anes"]].forEach(([id,m])=>{const b=document.getElementById(id);if(b){b.classList.toggle("active",mode===m);b.setAttribute("aria-pressed",String(mode===m));}});
   if(mode==="implants" && !implantData){
     showNotice("loading","インプラントニュースを読み込み中...");
     await loadImplants();
@@ -1402,8 +1403,8 @@ function syncFrameTheme(){
 }
 
 /* ──── 組み込みツール（算定計算・臨床ツール・全身麻酔） ──── */
-const TOOLS_VER="20261209a";
-const FRAME_TOOLS={santei:{src:"santei.html",title:"手術料 算定計算"},tools:{src:"clinical.html",title:"整形外科 臨床ツール"},anes:{src:"anesthesia.html",title:"全身麻酔 投与量・管理ツール"},rehab:{src:"rehab.html",title:"術後リハ プロトコル帳"}};
+const TOOLS_VER="20261210a";
+const FRAME_TOOLS={santei:{src:"santei.html",title:"手術料 算定計算"},tools:{src:"clinical.html",title:"整形外科 臨床ツール"},peri:{src:"peri.html",title:"周術期・薬剤"},anes:{src:"anesthesia.html",title:"全身麻酔 投与量・管理ツール"},rehab:{src:"rehab.html",title:"術後リハ プロトコル帳"}};
 const REHAB_URL="https://claude.ai/artifact/Q6bYCZGMBCntJAyKDEW9MR";
 
 /* 臨床ツールのスコア結果を、画面の下端に常に表示する */
@@ -1454,7 +1455,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.getElementById("gsBody").addEventListener("click",e=>{const b=e.target.closest(".gs-item");if(!b)return;closeSearch();gsOpen(b.dataset.tool,b.dataset.key);});
 });
 async function gsOpen(tool,key){
-  if(tool==="tools"){pendingFrameHash=key;await setMode("tools");return;}
+  if(tool==="tools"||tool==="peri"){pendingFrameHash=key;await setMode(tool);return;}
   if(tool==="anes"){await setMode("anes");return;}
   if(tool==="kj"){kjState.query=key;kjState.group="all";await setMode("kj");const q=document.getElementById("kjQuery");if(q){q.value=key;q.oninput&&q.oninput();}return;}
   if(tool==="societies"){await setMode("societies");setTimeout(()=>{const el=document.getElementById("soc-"+key);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.style.outline="2px solid var(--accent)";setTimeout(()=>el.style.outline="",2500);}},150);}
