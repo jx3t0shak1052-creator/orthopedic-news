@@ -198,7 +198,7 @@ function periAT(){const P=periPatient();
   const grp=g=>AT.filter(r=>r[0]===g).map(r=>`<tr><td>${esc(r[1])}${r[5]?`<small>${esc(r[5])}</small>`:''}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('');
   const head='<thead><tr><th>薬剤</th><th>術前の休薬（出血リスクの高い手術）</th><th>脊髄くも膜下・硬膜外・深部ブロック前</th><th>術後の再開</th></tr></thead>';
   return `<p class="sub">整形外科の手術前に確認する抗血栓薬の休薬期間の目安です。<b>中止してよいかは処方医（循環器・脳神経など）と相談</b>し、施設の基準を優先してください。</p>
-<input type="search" id="atQ" placeholder="薬剤名で絞り込み（例：プラビックス、エリキュース）" aria-label="薬剤名で絞り込み">
+<input type="search" id="atQ" name="q-atQ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-1p-ignore="true" data-lpignore="true" data-form-type="other" placeholder="薬剤名で絞り込み（例：プラビックス、エリキュース）" aria-label="薬剤名で絞り込み">
 <h4 class="qdh">直接経口抗凝固薬（DOAC）・CCr ${isFinite(P.ccr)?f1(P.ccr)+' mL/分 で表示':'未入力（上の患者情報に入力）'}</h4>
 <div class="tbl"><table id="atDoac">${head}<tbody>${doac}</tbody></table></div>
 <h4 class="qdh">抗凝固薬</h4><div class="tbl"><table class="atT">${head}<tbody>${grp('抗凝固薬')}</tbody></table></div>
@@ -247,7 +247,7 @@ const RD=[
 function periRenal(){const P=periPatient();const c=P.ccr;
   const rows=RD.map(([g,n,f])=>{const r=isFinite(c)?f(c):['CCr を入力','na'];return `<tr class="rd-${r[1]}"><td><small>${g}</small>${esc(n)}</td><td>${esc(r[0])}</td></tr>`}).join('');
   return `<p class="sub">上の患者情報から腎機能を計算し、整形外科でよく使う薬の用量の目安を表示します（CCr ${isFinite(c)?f1(c)+' mL/分':'未入力'}）。</p>
-<input type="search" id="rdQ" placeholder="薬剤名で絞り込み" aria-label="薬剤名で絞り込み">
+<input type="search" id="rdQ" name="q-rdQ" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-1p-ignore="true" data-lpignore="true" data-form-type="other" placeholder="薬剤名で絞り込み" aria-label="薬剤名で絞り込み">
 <div class="tbl"><table id="rdT"><thead><tr><th>薬剤</th><th>腎機能に応じた目安</th></tr></thead><tbody>${rows}</tbody></table></div>
 <p class="pt">薬の用量調整は Cockcroft-Gault 式の CCr（実体重）で判断するものが多く、日本人の eGFR は体表面積補正（mL/分/1.73m²）です。体格の小さい高齢者では個別 eGFR（補正なし）も参考にします。Cr が低い（筋肉量が少ない）高齢者では腎機能を過大評価しやすい点に注意。<br>主な添付文書・ガイドラインの要約です。実際の投与は最新の添付文書で確認してください。</p>`}
 

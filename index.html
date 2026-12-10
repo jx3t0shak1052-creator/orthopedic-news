@@ -369,6 +369,7 @@
     .gs-item b{display:block;font-size:14px}.gs-item small{display:block;font-size:12px;color:var(--text-muted);margin-top:2px;line-height:1.5}
     .gs-item mark{background:var(--accent-bg);color:inherit;border-radius:3px;padding:0 1px}
     .gs-hint{font-size:12.5px;color:var(--text-muted);line-height:1.8;padding:10px 2px}
+    .secret-input{-webkit-text-security:disc;text-security:disc}
     .tool-open{text-align:right;font-size:12px;margin-top:6px}.tool-open a{color:var(--accent)}
     .rehab-card{background:var(--surface);border:.5px solid var(--border);border-radius:var(--radius-lg);padding:1.2rem;margin-top:.5rem}
     .rehab-card h2{font-size:17px;margin-bottom:.4rem}.rehab-card p{margin:.5rem 0;color:var(--text-secondary)}
@@ -454,7 +455,7 @@
 </main>
 
 <div class="gs-overlay" id="gsOverlay" role="dialog" aria-modal="true" aria-label="全ツールを検索">
-  <div class="gs-head"><i class="ti ti-search" aria-hidden="true" style="color:var(--text-muted)"></i><input type="search" id="gsInput" placeholder="例：橈骨、Garden、リリカ、K046、プラビックス" aria-label="検索語" autocomplete="off"><button type="button" onclick="closeSearch()">閉じる</button></div>
+  <div class="gs-head"><i class="ti ti-search" aria-hidden="true" style="color:var(--text-muted)"></i><input type="search" id="gsInput" placeholder="例：橈骨、Garden、リリカ、K046、プラビックス" aria-label="検索語" name="q-gsInput" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-form-type="other"><button type="button" onclick="closeSearch()">閉じる</button></div>
   <div class="gs-body" id="gsBody"></div>
 </div>
 <div class="fab-wrap">
@@ -471,7 +472,7 @@
   <div class="modal">
     <h2>設定</h2>
     <label for="geminiKeyInput">Gemini APIキー（手動取得用・任意）</label>
-    <input type="password" id="geminiKeyInput" placeholder="AIza...">
+    <input type="text" id="geminiKeyInput" class="secret-input" placeholder="AIza..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore="true" data-lpignore="true" data-form-type="other">
     <p class="modal-note">
       設定すると「最新情報を読込」で新しい論文をリアルタイム取得できます。<br>
       <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a>から無料で取得できます。
@@ -504,7 +505,7 @@
     <details style="border-top:.5px solid var(--border);margin-top:1rem;padding-top:.8rem">
       <summary style="font-size:11.5px;font-weight:700;color:var(--text-secondary);cursor:pointer">上級者向け：GitHubに自動保存（トークン使用）</summary>
       <div style="padding-top:.7rem">
-        <input type="password" id="ghTokenInput" placeholder="github_pat_... （未設定）" autocomplete="off">
+        <input type="text" id="ghTokenInput" class="secret-input" placeholder="github_pat_... （未設定）" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-1p-ignore="true" data-lpignore="true" data-form-type="other">
         <p class="modal-note">
           手動で追加した論文も含めて、変更のたびにGitHubへ自動保存します。トークンはこの端末のブラウザ内にのみ保存され、リポジトリには書き込まれません。
         </p>
@@ -1552,7 +1553,7 @@ function renderKj(){
   document.getElementById("subLabel").textContent="";
   const content=document.getElementById("content");
   if(document.getElementById("kjPanel")) return;
-  content.innerHTML=`<section id="kjPanel" aria-labelledby="kjTitle">${toolBar("手術・処置コード")}<div class="kj-head"><h2 id="kjTitle">整形外科 手術・処置コード早見表</h2><p>添付版の点数・注記と、更新される公式マスターを分けて表示します。</p><p id="kjVersion" role="status"></p><p id="kjWarning" role="status"></p><p><a id="kjNoticeLink" href="${kjNoticePage}" target="_blank" rel="noopener">厚労省の告示・通知</a> ／ <a href="${kjMasterPage}" target="_blank" rel="noopener">公式マスター</a></p></div><div class="kj-search"><input id="kjQuery" type="search" aria-label="手術・処置コードの検索" placeholder="例：K046、腱板、腕神経叢" autocomplete="off"><button type="button" class="btn" id="kjClear">消去</button><button type="button" class="btn" id="kjRefresh">再読込</button></div><div id="kjFilters" class="kj-filters" role="group" aria-label="分類"></div><p id="kjCount" role="status"></p><div id="kjResults"></div><p class="kj-footer">一覧の点数は添付版（未収録のコードは公式マスター）です。改定後は添付版と公式値が異なる場合があります。通則・加算の適用、施設基準、請求の可否は厚労省の原典をご確認ください。</p></section>`;
+  content.innerHTML=`<section id="kjPanel" aria-labelledby="kjTitle">${toolBar("手術・処置コード")}<div class="kj-head"><h2 id="kjTitle">整形外科 手術・処置コード早見表</h2><p>添付版の点数・注記と、更新される公式マスターを分けて表示します。</p><p id="kjVersion" role="status"></p><p id="kjWarning" role="status"></p><p><a id="kjNoticeLink" href="${kjNoticePage}" target="_blank" rel="noopener">厚労省の告示・通知</a> ／ <a href="${kjMasterPage}" target="_blank" rel="noopener">公式マスター</a></p></div><div class="kj-search"><input id="kjQuery" type="search" aria-label="手術・処置コードの検索" placeholder="例：K046、腱板、腕神経叢" name="q-kjQuery" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-1p-ignore="true" data-lpignore="true" data-bwignore="true" data-form-type="other"><button type="button" class="btn" id="kjClear">消去</button><button type="button" class="btn" id="kjRefresh">再読込</button></div><div id="kjFilters" class="kj-filters" role="group" aria-label="分類"></div><p id="kjCount" role="status"></p><div id="kjResults"></div><p class="kj-footer">一覧の点数は添付版（未収録のコードは公式マスター）です。改定後は添付版と公式値が異なる場合があります。通則・加算の適用、施設基準、請求の可否は厚労省の原典をご確認ください。</p></section>`;
   const query=document.getElementById("kjQuery");query.value=kjState.query;
   query.oninput=()=>{kjState.query=query.value;kjResults();};
   document.getElementById("kjClear").onclick=()=>{query.value="";query.oninput();query.focus();};
